@@ -1,0 +1,52 @@
+{
+  "submit": {
+    "title": "Share Your Dream",
+    "subtitle": "Receive an AI-powered interpretation based on classical Islamic sources",
+    "form": {
+      "dreamLabel": "Describe your dream",
+      "dreamPlaceholder": "Share the details of your dream. Include as much detail as you remember...",
+      "contextLabel": "Context (optional)",
+      "contextPlaceholder": "Any relevant life context that might help with interpretation...",
+      "schoolLabel": "School of Thought",
+      "reviewLabel": "Request Scholar Review",
+      "reviewDescription": "A qualified scholar will review the AI interpretation",
+      "submit": "Get Interpretation",
+      "submitting": "Processing your dream..."
+    },
+    "success": {
+      "title": "Dream Submitted",
+      "message": "Your interpretation is being generated..."
+    }
+  },
+  "history": {
+    "title": "My Dreams",
+    "subtitle": "View your past dream interpretations",
+    "empty": "You haven't submitted any dreams yet",
+    "submitFirst": "Submit your first dream",
+    "stats": {
+      "total": "Total Dreams",
+      "pending": "Awaiting Review",
+      "reviewed": "Scholar Reviewed"
+    }
+  },
+  "detail": {
+    "interpretation": "Interpretation",
+    "citations": "Sources & Citations",
+    "noCitations": "No specific citations for this interpretation",
+    "scholarReview": "Scholar Review",
+    "scholarNotes": "Scholar Notes",
+    "requestReview": "Request Scholar Review",
+    "awaitingReview": "Awaiting Scholar Review",
+    "submittedOn": "Submitted on {{date}}",
+    "school": "School of Thought"
+  },
+  "review": {
+    "status": {
+      "pending": "Pending Review",
+      "inReview": "Under Review",
+      "approved": "Scholar Approved",
+      "revised": "Scholar Revised",
+      "rejected": "Interpretation Rejected"
+    }
+  }
+}

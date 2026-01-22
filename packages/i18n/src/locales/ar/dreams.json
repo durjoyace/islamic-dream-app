@@ -1,0 +1,52 @@
+{
+  "submit": {
+    "title": "شارك حلمك",
+    "subtitle": "احصل على تفسير مدعوم بالذكاء الاصطناعي بناءً على المصادر الإسلامية الكلاسيكية",
+    "form": {
+      "dreamLabel": "صف حلمك",
+      "dreamPlaceholder": "شارك تفاصيل حلمك. اذكر أكبر قدر تتذكره...",
+      "contextLabel": "السياق (اختياري)",
+      "contextPlaceholder": "أي سياق حياتي قد يساعد في التفسير...",
+      "schoolLabel": "المذهب",
+      "reviewLabel": "طلب مراجعة عالم",
+      "reviewDescription": "سيراجع عالم مؤهل تفسير الذكاء الاصطناعي",
+      "submit": "احصل على التفسير",
+      "submitting": "جاري معالجة حلمك..."
+    },
+    "success": {
+      "title": "تم إرسال الحلم",
+      "message": "جاري إنشاء تفسيرك..."
+    }
+  },
+  "history": {
+    "title": "أحلامي",
+    "subtitle": "عرض تفسيرات أحلامك السابقة",
+    "empty": "لم ترسل أي أحلام بعد",
+    "submitFirst": "أرسل حلمك الأول",
+    "stats": {
+      "total": "إجمالي الأحلام",
+      "pending": "في انتظار المراجعة",
+      "reviewed": "راجعها عالم"
+    }
+  },
+  "detail": {
+    "interpretation": "التفسير",
+    "citations": "المصادر والاقتباسات",
+    "noCitations": "لا توجد اقتباسات محددة لهذا التفسير",
+    "scholarReview": "مراجعة العالم",
+    "scholarNotes": "ملاحظات العالم",
+    "requestReview": "طلب مراجعة عالم",
+    "awaitingReview": "في انتظار مراجعة العالم",
+    "submittedOn": "أُرسل في {{date}}",
+    "school": "المذهب"
+  },
+  "review": {
+    "status": {
+      "pending": "في انتظار المراجعة",
+      "inReview": "قيد المراجعة",
+      "approved": "موافق عليه من عالم",
+      "revised": "منقح من عالم",
+      "rejected": "تم رفض التفسير"
+    }
+  }
+}

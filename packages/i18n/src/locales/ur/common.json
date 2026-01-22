@@ -1,0 +1,61 @@
+{
+  "appName": "اسلامی خوابوں کی تعبیر",
+  "navigation": {
+    "home": "ہوم",
+    "dictionary": "خوابوں کی لغت",
+    "submit": "خواب بھیجیں",
+    "history": "میرے خواب",
+    "settings": "ترتیبات",
+    "admin": "ایڈمن",
+    "scholarPortal": "علماء پورٹل"
+  },
+  "actions": {
+    "submit": "جمع کرائیں",
+    "cancel": "منسوخ",
+    "save": "محفوظ کریں",
+    "delete": "حذف کریں",
+    "edit": "ترمیم",
+    "search": "تلاش",
+    "loadMore": "مزید لوڈ کریں",
+    "back": "واپس",
+    "next": "اگلا",
+    "confirm": "تصدیق"
+  },
+  "status": {
+    "loading": "لوڈ ہو رہا ہے...",
+    "error": "ایک خرابی ہوئی",
+    "success": "کامیاب",
+    "pending": "زیر التواء",
+    "approved": "منظور شدہ",
+    "rejected": "مسترد",
+    "inReview": "جائزے میں"
+  },
+  "fidelity": {
+    "verified": "تصدیق شدہ",
+    "verifiedDesc": "کلاسیکی اسلامی متن سے براہ راست اقتباس",
+    "scholarly": "علمی",
+    "scholarlyDesc": "قائم شدہ علمی تعبیر",
+    "interpreted": "تعبیر شدہ",
+    "interpretedDesc": "متعدد ذرائع سے AI کی ترکیب",
+    "speculative": "قیاسی",
+    "speculativeDesc": "محدود ماخذ مواد دستیاب"
+  },
+  "schools": {
+    "sunni": "اہل سنت",
+    "shia": "شیعہ",
+    "southAsian": "جنوبی ایشیائی",
+    "hanafi": "حنفی",
+    "maliki": "مالکی",
+    "shafii": "شافعی",
+    "hanbali": "حنبلی",
+    "jafari": "جعفری (اثنا عشری)",
+    "ismaili": "اسماعیلی",
+    "deobandi": "دیوبندی",
+    "barelvi": "بریلوی"
+  },
+  "footer": {
+    "copyright": "© {{year}} اسلامی خوابوں کی تعبیر",
+    "privacy": "رازداری کی پالیسی",
+    "terms": "سروس کی شرائط"
+  }
+}

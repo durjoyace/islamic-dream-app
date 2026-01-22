@@ -1,0 +1,61 @@
+{
+  "appName": "Islamic Dream Interpretation",
+  "navigation": {
+    "home": "Home",
+    "dictionary": "Dream Dictionary",
+    "submit": "Submit Dream",
+    "history": "My Dreams",
+    "settings": "Settings",
+    "admin": "Admin",
+    "scholarPortal": "Scholar Portal"
+  },
+  "actions": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "loadMore": "Load More",
+    "back": "Back",
+    "next": "Next",
+    "confirm": "Confirm"
+  },
+  "status": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "inReview": "In Review"
+  },
+  "fidelity": {
+    "verified": "Verified",
+    "verifiedDesc": "Direct quote from classical Islamic text",
+    "scholarly": "Scholarly",
+    "scholarlyDesc": "Established scholarly interpretation",
+    "interpreted": "Interpreted",
+    "interpretedDesc": "AI-synthesized from multiple sources",
+    "speculative": "Speculative",
+    "speculativeDesc": "Limited source material available"
+  },
+  "schools": {
+    "sunni": "Sunni",
+    "shia": "Shia",
+    "southAsian": "South Asian",
+    "hanafi": "Hanafi",
+    "maliki": "Maliki",
+    "shafii": "Shafi'i",
+    "hanbali": "Hanbali",
+    "jafari": "Ja'fari (Twelver)",
+    "ismaili": "Ismaili",
+    "deobandi": "Deobandi",
+    "barelvi": "Barelvi"
+  },
+  "footer": {
+    "copyright": "© {{year}} Islamic Dream Interpretation",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  }
+}

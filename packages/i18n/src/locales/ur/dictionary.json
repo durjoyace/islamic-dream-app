@@ -1,0 +1,34 @@
+{
+  "title": "خوابوں کی لغت",
+  "subtitle": "اسلامی خوابوں کی علامات اور ان کی تعبیرات دریافت کریں",
+  "search": {
+    "placeholder": "علامت تلاش کریں...",
+    "noResults": "\"{{query}}\" کے لیے کوئی علامت نہیں ملی",
+    "tryAgain": "مختلف الفاظ آزمائیں یا زمرے براؤز کریں"
+  },
+  "categories": {
+    "title": "زمرے",
+    "all": "تمام علامات",
+    "animals": "جانور",
+    "nature": "فطرت",
+    "people": "لوگ",
+    "objects": "اشیاء",
+    "actions": "افعال",
+    "places": "مقامات",
+    "colors": "رنگ",
+    "numbers": "اعداد"
+  },
+  "symbol": {
+    "interpretations": "تعبیرات",
+    "sources": "ماخذ",
+    "relatedSymbols": "متعلقہ علامات",
+    "noInterpretations": "اس مسلک کے لیے کوئی تعبیرات دستیاب نہیں",
+    "filterBySchool": "مسلک کے مطابق فلٹر کریں"
+  },
+  "source": {
+    "citation": "ماخذ",
+    "author": "مصنف",
+    "page": "صفحہ",
+    "primarySource": "بنیادی ماخذ"
+  }
+}

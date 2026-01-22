@@ -1,0 +1,34 @@
+{
+  "title": "Dream Dictionary",
+  "subtitle": "Explore Islamic dream symbols and their interpretations",
+  "search": {
+    "placeholder": "Search for a symbol...",
+    "noResults": "No symbols found for \"{{query}}\"",
+    "tryAgain": "Try different keywords or browse categories"
+  },
+  "categories": {
+    "title": "Categories",
+    "all": "All Symbols",
+    "animals": "Animals",
+    "nature": "Nature",
+    "people": "People",
+    "objects": "Objects",
+    "actions": "Actions",
+    "places": "Places",
+    "colors": "Colors",
+    "numbers": "Numbers"
+  },
+  "symbol": {
+    "interpretations": "Interpretations",
+    "sources": "Sources",
+    "relatedSymbols": "Related Symbols",
+    "noInterpretations": "No interpretations available for this school",
+    "filterBySchool": "Filter by school"
+  },
+  "source": {
+    "citation": "Source",
+    "author": "Author",
+    "page": "Page",
+    "primarySource": "Primary Source"
+  }
+}

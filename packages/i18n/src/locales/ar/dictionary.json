@@ -1,0 +1,34 @@
+{
+  "title": "قاموس الأحلام",
+  "subtitle": "استكشف رموز الأحلام الإسلامية وتفسيراتها",
+  "search": {
+    "placeholder": "ابحث عن رمز...",
+    "noResults": "لم يتم العثور على رموز لـ \"{{query}}\"",
+    "tryAgain": "جرب كلمات مفتاحية مختلفة أو تصفح الفئات"
+  },
+  "categories": {
+    "title": "الفئات",
+    "all": "جميع الرموز",
+    "animals": "الحيوانات",
+    "nature": "الطبيعة",
+    "people": "الأشخاص",
+    "objects": "الأشياء",
+    "actions": "الأفعال",
+    "places": "الأماكن",
+    "colors": "الألوان",
+    "numbers": "الأرقام"
+  },
+  "symbol": {
+    "interpretations": "التفسيرات",
+    "sources": "المصادر",
+    "relatedSymbols": "رموز ذات صلة",
+    "noInterpretations": "لا توجد تفسيرات متاحة لهذا المذهب",
+    "filterBySchool": "تصفية حسب المذهب"
+  },
+  "source": {
+    "citation": "المصدر",
+    "author": "المؤلف",
+    "page": "الصفحة",
+    "primarySource": "مصدر أساسي"
+  }
+}

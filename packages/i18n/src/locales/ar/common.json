@@ -1,0 +1,61 @@
+{
+  "appName": "تفسير الأحلام الإسلامي",
+  "navigation": {
+    "home": "الرئيسية",
+    "dictionary": "قاموس الأحلام",
+    "submit": "أرسل حلمك",
+    "history": "أحلامي",
+    "settings": "الإعدادات",
+    "admin": "الإدارة",
+    "scholarPortal": "بوابة العلماء"
+  },
+  "actions": {
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "search": "بحث",
+    "loadMore": "تحميل المزيد",
+    "back": "رجوع",
+    "next": "التالي",
+    "confirm": "تأكيد"
+  },
+  "status": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "pending": "قيد الانتظار",
+    "approved": "موافق عليه",
+    "rejected": "مرفوض",
+    "inReview": "قيد المراجعة"
+  },
+  "fidelity": {
+    "verified": "موثق",
+    "verifiedDesc": "اقتباس مباشر من النصوص الإسلامية الكلاسيكية",
+    "scholarly": "علمي",
+    "scholarlyDesc": "تفسير علمي معتمد",
+    "interpreted": "مفسر",
+    "interpretedDesc": "مركب بالذكاء الاصطناعي من مصادر متعددة",
+    "speculative": "تخميني",
+    "speculativeDesc": "مواد مصدرية محدودة"
+  },
+  "schools": {
+    "sunni": "السنة",
+    "shia": "الشيعة",
+    "southAsian": "جنوب آسيا",
+    "hanafi": "الحنفي",
+    "maliki": "المالكي",
+    "shafii": "الشافعي",
+    "hanbali": "الحنبلي",
+    "jafari": "الجعفري (الاثنا عشرية)",
+    "ismaili": "الإسماعيلي",
+    "deobandi": "الديوبندي",
+    "barelvi": "البريلوي"
+  },
+  "footer": {
+    "copyright": "© {{year}} تفسير الأحلام الإسلامي",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة"
+  }
+}
