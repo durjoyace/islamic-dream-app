@@ -61,14 +61,15 @@ Plans:
   4. New user sees welcome flow and selects school of thought
   5. New user receives one free interpretation before seeing paywall
   6. User can view purchase history and receipts
-**Plans**: 5 plans (Wave 1: 03-01, 03-03, 03-04 parallel | Wave 2: 03-02, 03-05)
+**Plans**: 6 plans (Wave 1: 03-01, 03-03, 03-04 parallel | Wave 2: 03-02, 03-05 | Wave 3: 03-06 gap closure)
 
 Plans:
-- [ ] 03-01-PLAN.md - Database & Stripe webhook (purchases table, Stripe webhook handler)
-- [ ] 03-02-PLAN.md - Web payment flow (Stripe checkout, success/cancel pages)
-- [ ] 03-03-PLAN.md - Mobile payment flow (RevenueCat SDK, purchase screen)
-- [ ] 03-04-PLAN.md - Onboarding enhancement (welcome flow, free credit trigger)
-- [ ] 03-05-PLAN.md - Purchase history & tests (history page, webhook tests)
+- [x] 03-01-PLAN.md - Database & Stripe webhook (purchases table, Stripe webhook handler)
+- [x] 03-02-PLAN.md - Web payment flow (Stripe checkout, success/cancel pages)
+- [x] 03-03-PLAN.md - Mobile payment flow (RevenueCat SDK, purchase screen)
+- [x] 03-04-PLAN.md - Onboarding enhancement (welcome flow, free credit trigger)
+- [x] 03-05-PLAN.md - Purchase history & tests (history page, webhook tests)
+- [ ] 03-06-PLAN.md - Gap closure: Wire navigation and credit enforcement (VERIFICATION gaps)
 
 ### Phase 4: Scholar Review
 **Goal**: Premium users can request and receive verified scholar reviews of their interpretations
@@ -136,15 +137,15 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation & Stability | 3/3 | **Complete** | 2026-01-23 |
 | 2. Payment Infrastructure | 2/2 | **Complete** | 2026-01-23 |
-| 3. Payment Flows & Onboarding | 0/5 | Not started | - |
+| 3. Payment Flows & Onboarding | 5/6 | Gap closure pending | - |
 | 4. Scholar Review | 0/2 | Not started | - |
 | 5. Engagement & Growth | 0/5 | Not started | - |
 | 6. Premium Polish & Launch | 0/5 | Not started | - |
 
-**Total Plans:** 22
-**Plans Complete:** 5/22 (23%)
+**Total Plans:** 23
+**Plans Complete:** 10/23 (43%)
 **Requirements Coverage:** 48/48 new requirements mapped (100%)
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 - Phase 3 planned (5 plans)*
+*Last updated: 2026-01-23 - Phase 3 gap closure plan added (03-06)*
