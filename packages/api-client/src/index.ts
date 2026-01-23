@@ -4,5 +4,6 @@ export * from "./hooks/useDictionary";
 export * from "./hooks/useDreams";
 export * from "./hooks/useAdmin";
 export * from "./hooks/useEntitlements";
+export * from "./hooks/usePurchases";
 export * from "./query-client";
 export * from "./error-handler";
