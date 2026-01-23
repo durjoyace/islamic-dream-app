@@ -10,6 +10,7 @@ const navigation = [
   { name: "Dictionary", href: "/dictionary", icon: "📚" },
   { name: "Submit Dream", href: "/dreams/submit", icon: "💭" },
   { name: "My Dreams", href: "/dreams/history", icon: "📜" },
+  { name: "Get Credits", href: "/purchase", icon: "💳" },
   { name: "Settings", href: "/settings", icon: "⚙️" },
 ];
 

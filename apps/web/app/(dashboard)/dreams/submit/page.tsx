@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   useSubmitDream,
   useSchoolsOfThought,
   useUserProfile,
+  useCanInterpret,
 } from "@islamic-dream/api-client";
 import { Card, DreamForm, Spinner } from "@islamic-dream/ui";
 import { useLanguage } from "@islamic-dream/i18n";
@@ -17,10 +18,18 @@ export default function SubmitDreamPage() {
   const { data: schools, isLoading: schoolsLoading } = useSchoolsOfThought();
   const { data: profile } = useUserProfile();
   const submitDream = useSubmitDream();
+  const { canInterpret, isLoading: creditsLoading, entitlements } = useCanInterpret();
 
   const [submitted, setSubmitted] = useState(false);
   const [, setDreamId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // Redirect to purchase page if user has no credits
+  useEffect(() => {
+    if (!creditsLoading && !canInterpret) {
+      router.push('/purchase');
+    }
+  }, [creditsLoading, canInterpret, router]);
 
   const handleSubmit = async (data: DreamSubmissionInput) => {
     setSubmitError(null);
@@ -39,7 +48,16 @@ export default function SubmitDreamPage() {
     }
   };
 
-  if (schoolsLoading) {
+  if (schoolsLoading || creditsLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  // Don't render form if no credits (will redirect)
+  if (!canInterpret) {
     return (
       <div className="flex items-center justify-center py-12">
         <Spinner size="lg" />
@@ -106,6 +124,11 @@ export default function SubmitDreamPage() {
           onSubmit={handleSubmit}
           isSubmitting={submitDream.isPending}
         />
+        {entitlements?.interpretation_credits === 1 && (
+          <p className="text-sm text-amber-600 mt-4 text-center">
+            This will use your last credit
+          </p>
+        )}
       </Card>
 
       {/* Guidelines */}
