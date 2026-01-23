@@ -14,6 +14,7 @@
     "@islamic-dream/i18n": "workspace:*",
     "@islamic-dream/types": "workspace:*",
     "@islamic-dream/ui": "workspace:*",
+    "@sentry/nextjs": "^10.36.0",
     "@supabase/ssr": "^0.1.0",
     "@supabase/supabase-js": "^2.39.0",
     "@tanstack/react-query": "^5.17.0",

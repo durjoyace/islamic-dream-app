@@ -1,4 +1,4 @@
-import { supabase } from "../supabase";
+import { supabase, isDemoMode } from "../supabase";
 import type {
   SchoolOfThought,
   InterpretationResponse,
@@ -22,6 +22,10 @@ export interface RAGQueryResult {
 export async function queryInterpretation(
   input: RAGQueryInput
 ): Promise<InterpretationResponse> {
+  if (isDemoMode || !supabase) {
+    throw new Error("Interpretation service not available in demo mode");
+  }
+
   const { data, error } = await supabase.functions.invoke<InterpretationResponse>(
     "query-interpretation",
     {
@@ -40,6 +44,10 @@ export async function queryInterpretation(
 }
 
 export async function embedAndStore(interpretationId: string): Promise<void> {
+  if (isDemoMode || !supabase) {
+    throw new Error("Embedding service not available in demo mode");
+  }
+
   const { error } = await supabase.functions.invoke("embed-and-store", {
     body: {
       interpretation_id: interpretationId,

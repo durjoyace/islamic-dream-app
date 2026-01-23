@@ -1,4 +1,3 @@
-import React from "react";
 import { cn } from "../../utils";
 import type { DreamSymbol } from "@islamic-dream/types";
 

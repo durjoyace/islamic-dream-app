@@ -1,4 +1,3 @@
-import React from "react";
 import { cn } from "../../utils";
 import { Card } from "../../primitives/Card";
 import { FidelityBadge } from "../FidelityBadge";
