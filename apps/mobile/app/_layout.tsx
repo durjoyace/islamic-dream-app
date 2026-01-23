@@ -4,9 +4,13 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { createQueryClient } from "@islamic-dream/api-client";
 import { useState } from "react";
+import { useRevenueCatInit } from "../lib/revenuecat";
 
 export default function RootLayout() {
   const [queryClient] = useState(() => createQueryClient());
+
+  // Initialize RevenueCat on app startup (don't block on this)
+  useRevenueCatInit();
 
   return (
     <SafeAreaProvider>
@@ -40,6 +44,13 @@ export default function RootLayout() {
             name="symbol/[slug]"
             options={{
               title: "Symbol Details",
+            }}
+          />
+          <Stack.Screen
+            name="purchase/index"
+            options={{
+              title: "Purchase",
+              presentation: "modal",
             }}
           />
         </Stack>
