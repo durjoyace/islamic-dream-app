@@ -44,11 +44,11 @@ Plans:
   1. RevenueCat webhook receives and processes subscription events
   2. User entitlements table correctly reflects subscription status
   3. Test coverage exists for authentication and payment webhook flows
-**Plans**: TBD
+**Plans**: 2 plans (Wave 1: 02-01 | Wave 2: 02-02)
 
 Plans:
-- [ ] 02-01: RevenueCat setup and webhook handlers
-- [ ] 02-02: Entitlements database and testing
+- [ ] 02-01-PLAN.md - Database schema and webhook handler (entitlements table, RevenueCat webhook, useEntitlements hook)
+- [ ] 02-02-PLAN.md - Test coverage (Vitest setup, auth tests, entitlements tests, webhook tests)
 
 ### Phase 3: Payment Flows & Onboarding
 **Goal**: Users can purchase interpretations on web and mobile, with a compelling onboarding experience
@@ -145,4 +145,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 - Phase 1 complete*
+*Last updated: 2026-01-23 - Phase 2 planned*
