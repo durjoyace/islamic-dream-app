@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Structured, scholarly-grounded dream interpretation that respects Islamic traditions and tracks spiritual growth over time.
-**Current focus:** Phase 3 - Payment Flows & Onboarding (next)
+**Current focus:** Phase 3 - Payment Flows & Onboarding (in progress)
 
 ## Current Position
 
 Phase: 3 of 6 (Payment Flows & Onboarding)
-Plan: 1 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In progress
-Last activity: 2026-01-23 - Completed 03-01-PLAN.md (Stripe webhook & purchases table)
+Last activity: 2026-01-23 - Completed 03-04-PLAN.md (Welcome Flow & Free Credit)
 
-Progress: [██████░░░░] 30% (6 of ~20 plans)
+Progress: [███████░░░] 35% (7 of ~20 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 6.2 min
-- Total execution time: 0.62 hours
+- Total plans completed: 7
+- Average duration: 5.7 min
+- Total execution time: 0.67 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [██████░░░░] 30% (6 of ~20 plans)
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
-| 3 | 1 | 2 min | 2 min |
+| 3 | 2 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 9 min, 12 min, 2 min, 3 min, 2 min
+- Last 5 plans: 12 min, 2 min, 3 min, 2 min, 3 min
 - Trend: Fast execution
 
 *Updated after each plan completion*
@@ -60,6 +60,8 @@ Recent decisions affecting current work:
 | 2026-01-23 | Deno tests skip gracefully when Supabase not running | CI compatibility without full stack | 02-02 |
 | 2026-01-23 | Stripe idempotency via session lookup | Check purchases table for stripe_session_id rather than UNIQUE constraint | 03-01 |
 | 2026-01-23 | Return 200 on missing user_id | Prevents Stripe retries when checkout session lacks user metadata | 03-01 |
+| 2026-01-23 | Welcome credit via database trigger | Ensures every new user automatically receives credit on app_users insert | 03-04 |
+| 2026-01-23 | Three-step onboarding: welcome -> school -> language | Value proposition first, then personalization | 03-04 |
 
 ### Pending Todos
 
@@ -78,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-23 19:36 UTC
-Stopped at: Completed 03-01-PLAN.md (Stripe webhook & purchases table)
-Resume file: None - continue with 03-02-PLAN.md
+Last session: 2026-01-23 19:38 UTC
+Stopped at: Completed 03-04-PLAN.md (Welcome Flow & Free Credit)
+Resume file: None - continue with 03-02-PLAN.md or 03-03-PLAN.md or 03-05-PLAN.md
