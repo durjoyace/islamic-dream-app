@@ -1,6 +1,38 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase, isDemoMode } from "../supabase";
 
+// Input interfaces for admin mutations
+export interface CreateSourceInput {
+  title_en: string;
+  title_ar?: string | null;
+  author_en: string;
+  author_ar?: string | null;
+  school_id?: string | null;
+  publication_year?: number | null;
+  description?: string | null;
+  is_primary_source?: boolean;
+}
+
+export interface CreateSymbolInput {
+  name_en: string;
+  name_ar?: string | null;
+  slug: string;
+  category?: string | null;
+  description_en?: string | null;
+  description_ar?: string | null;
+}
+
+export interface CreateInterpretationInput {
+  symbol_id: string;
+  source_id?: string | null;
+  school_id?: string | null;
+  interpretation_en: string;
+  interpretation_ar?: string | null;
+  page_reference?: string | null;
+  hadith_reference?: string | null;
+  fidelity_level: "verified" | "scholarly" | "interpreted" | "speculative";
+}
+
 // Demo data for admin
 const DEMO_REVIEW_QUEUE = [
   {
@@ -31,7 +63,7 @@ export function useCreateSource() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (source: any) => {
+    mutationFn: async (source: CreateSourceInput) => {
       if (isDemoMode || !supabase) {
         return { id: "demo-source", ...source, created_at: new Date().toISOString() };
       }
@@ -55,7 +87,7 @@ export function useCreateSymbol() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (symbol: any) => {
+    mutationFn: async (symbol: CreateSymbolInput) => {
       if (isDemoMode || !supabase) {
         return { id: "demo-symbol", ...symbol, created_at: new Date().toISOString() };
       }
@@ -79,7 +111,7 @@ export function useCreateInterpretation() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (interpretation: any) => {
+    mutationFn: async (interpretation: CreateInterpretationInput) => {
       if (isDemoMode || !supabase) {
         return { id: "demo-interp", ...interpretation, created_at: new Date().toISOString() };
       }
@@ -97,8 +129,10 @@ export function useCreateInterpretation() {
         await supabase.functions.invoke("embed-and-store", {
           body: { interpretation_id: data.id },
         });
-      } catch (e) {
-        console.error("Embedding failed:", e);
+      } catch (err) {
+        // Log embedding failure but don't fail the mutation
+        const message = err instanceof Error ? err.message : "Unknown embedding error";
+        console.error("Embedding failed:", message);
       }
 
       return data;

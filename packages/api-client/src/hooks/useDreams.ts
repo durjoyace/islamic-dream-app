@@ -235,8 +235,7 @@ export function useRequestScholarReview() {
         // Update the demo dream
         const dream = DEMO_DREAMS.find((d) => d.id === dreamId);
         if (dream) {
-          (dream as any).review_requested = true;
-          (dream as any).review_status = "pending";
+          Object.assign(dream, { review_requested: true, review_status: "pending" });
         }
         return { success: true };
       }

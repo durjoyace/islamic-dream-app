@@ -1,5 +1,9 @@
 import { createClient, type SupabaseClient as SupabaseClientType } from "@supabase/supabase-js";
 
+// TODO: Generate Database types with `supabase gen types typescript`
+// For now, using untyped client - TECH-05 follow-up needed for full type safety
+// When Database types are available, replace SupabaseClientType<any> with SupabaseClientType<Database>
+
 // Get environment variables with fallbacks for demo mode
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-key";
