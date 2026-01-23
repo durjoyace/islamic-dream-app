@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@islamic-dream/api-client";
 import { Button, Input, Card } from "@islamic-dream/ui";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { signIn, isLoading } = useAuth();
+  const { signIn } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,16 +24,32 @@ export default function LoginPage() {
     try {
       await signIn(email, password);
       router.push("/dictionary");
-    } catch (err: any) {
-      setError(err.message || "Failed to sign in");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to sign in";
+      setError(message);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    // Google sign-in not available in demo mode
-    setError("Google sign-in is not available in demo mode. Please use email/password.");
+    setError(null);
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/callback`,
+        queryParams: {
+          access_type: 'offline',
+          prompt: 'consent',
+        },
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+    }
   };
 
   return (

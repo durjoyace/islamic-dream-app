@@ -108,7 +108,22 @@ export function useAuth() {
     queryClient.clear();
   };
 
-  return { ...authState, signIn, signUp, signOut };
+  const signInWithGoogle = async () => {
+    if (isDemoMode || !supabase) {
+      throw new Error("Google sign-in is not available in demo mode");
+    }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: typeof window !== 'undefined'
+          ? `${window.location.origin}/callback`
+          : undefined,
+      },
+    });
+    if (error) throw error;
+  };
+
+  return { ...authState, signIn, signUp, signOut, signInWithGoogle };
 }
 
 export function useUserProfile() {
