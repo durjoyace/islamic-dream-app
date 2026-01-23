@@ -9,6 +9,29 @@ import {
 } from "@islamic-dream/api-client";
 import { Card, Button, Input, Spinner } from "@islamic-dream/ui";
 
+interface InterpretationFormData {
+  symbol_id: string;
+  source_id: string;
+  school_id: string;
+  interpretation_en: string;
+  interpretation_ar: string;
+  page_reference: string;
+  hadith_reference: string;
+  fidelity_level: string;
+}
+
+interface Symbol {
+  id: string;
+  name_en: string;
+  name_ar: string | null;
+}
+
+interface Source {
+  id: string;
+  title_en: string;
+  author_en: string;
+}
+
 export default function InterpretationsManagementPage() {
   const { data: symbolsData, isLoading: symbolsLoading } = useSymbolSearch({ query: "" });
   const { data: sources, isLoading: sourcesLoading } = useSources();
@@ -16,7 +39,8 @@ export default function InterpretationsManagementPage() {
   const createInterpretation = useCreateInterpretation();
 
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [formData, setFormData] = useState<InterpretationFormData>({
     symbol_id: "",
     source_id: "",
     school_id: "",
@@ -29,6 +53,7 @@ export default function InterpretationsManagementPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     try {
       await createInterpretation.mutateAsync({
         symbol_id: formData.symbol_id,
@@ -38,8 +63,8 @@ export default function InterpretationsManagementPage() {
         interpretation_ar: formData.interpretation_ar || null,
         page_reference: formData.page_reference || null,
         hadith_reference: formData.hadith_reference || null,
-        fidelity_level: formData.fidelity_level,
-      } as any);
+        fidelity_level: formData.fidelity_level as "verified" | "scholarly" | "interpreted" | "speculative",
+      });
       setFormData({
         symbol_id: "",
         source_id: "",
@@ -51,8 +76,9 @@ export default function InterpretationsManagementPage() {
         fidelity_level: "scholarly",
       });
       setShowForm(false);
-    } catch (error) {
-      console.error("Failed to create interpretation:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to create interpretation";
+      setSubmitError(message);
     }
   };
 
@@ -75,6 +101,26 @@ export default function InterpretationsManagementPage() {
         </Button>
       </div>
 
+      {/* Error Display */}
+      {submitError && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to create interpretation</p>
+              <p className="text-red-600 text-sm mt-1">{submitError}</p>
+            </div>
+            <button
+              onClick={() => setSubmitError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Add Interpretation Form */}
       {showForm && (
         <Card padding="lg" className="mb-6">
@@ -94,7 +140,7 @@ export default function InterpretationsManagementPage() {
                   required
                 >
                   <option value="">Select symbol</option>
-                  {symbols.map((symbol: any) => (
+                  {symbols.map((symbol: Symbol) => (
                     <option key={symbol.id} value={symbol.id}>
                       {symbol.name_en}
                       {symbol.name_ar ? ` (${symbol.name_ar})` : ""}
@@ -114,7 +160,7 @@ export default function InterpretationsManagementPage() {
                   className="w-full border border-gray-300 rounded-lg px-3 py-2"
                 >
                   <option value="">No specific source</option>
-                  {sources?.map((source: any) => (
+                  {sources?.map((source: Source) => (
                     <option key={source.id} value={source.id}>
                       {source.title_en} - {source.author_en}
                     </option>

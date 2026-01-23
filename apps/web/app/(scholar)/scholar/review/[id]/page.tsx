@@ -29,8 +29,10 @@ export default function ScholarReviewPage() {
   const [reviewStatus, setReviewStatus] = useState<ReviewStatus>("approved");
   const [scholarNotes, setScholarNotes] = useState("");
   const [revisedInterpretation, setRevisedInterpretation] = useState("");
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   const handleSubmit = async () => {
+    setReviewError(null);
     try {
       await submitReview.mutateAsync({
         dreamId,
@@ -41,8 +43,9 @@ export default function ScholarReviewPage() {
           reviewStatus === "revised" ? revisedInterpretation : undefined,
       });
       router.push("/scholar/queue");
-    } catch (error) {
-      console.error("Failed to submit review:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to submit review";
+      setReviewError(message);
     }
   };
 
@@ -144,6 +147,26 @@ export default function ScholarReviewPage() {
           </div>
         )}
       </Card>
+
+      {/* Error Display */}
+      {reviewError && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to submit review</p>
+              <p className="text-red-600 text-sm mt-1">{reviewError}</p>
+            </div>
+            <button
+              onClick={() => setReviewError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Review Form */}
       <Card padding="lg">

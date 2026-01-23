@@ -20,8 +20,10 @@ export default function SubmitDreamPage() {
 
   const [submitted, setSubmitted] = useState(false);
   const [, setDreamId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleSubmit = async (data: DreamSubmissionInput) => {
+    setSubmitError(null);
     try {
       const result = await submitDream.mutateAsync(data);
       setDreamId(result.id);
@@ -31,8 +33,9 @@ export default function SubmitDreamPage() {
       setTimeout(() => {
         router.push(`/dreams/${result.id}`);
       }, 2000);
-    } catch (error) {
-      console.error("Failed to submit dream:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to submit dream";
+      setSubmitError(message);
     }
   };
 
@@ -73,6 +76,26 @@ export default function SubmitDreamPage() {
           Receive an AI-powered interpretation based on classical Islamic sources
         </p>
       </div>
+
+      {/* Error Display */}
+      {submitError && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to submit dream</p>
+              <p className="text-red-600 text-sm mt-1">{submitError}</p>
+            </div>
+            <button
+              onClick={() => setSubmitError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Submission Form */}
       <Card padding="lg">

@@ -8,13 +8,39 @@ import {
 } from "@islamic-dream/api-client";
 import { Card, Button, Input, Spinner, Badge } from "@islamic-dream/ui";
 
+interface SourceFormData {
+  title_en: string;
+  title_ar: string;
+  author_en: string;
+  author_ar: string;
+  school_id: string;
+  publication_year: string;
+  description: string;
+  is_primary_source: boolean;
+}
+
+interface Source {
+  id: string;
+  title_en: string;
+  title_ar: string | null;
+  author_en: string;
+  author_ar: string | null;
+  publication_year: number | null;
+  description: string | null;
+  is_primary_source: boolean;
+  school: {
+    name_en: string;
+  } | null;
+}
+
 export default function CorpusManagementPage() {
   const { data: sources, isLoading } = useSources();
   const { data: schools } = useSchoolsOfThought();
   const createSource = useCreateSource();
 
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [formData, setFormData] = useState<SourceFormData>({
     title_en: "",
     title_ar: "",
     author_en: "",
@@ -27,14 +53,20 @@ export default function CorpusManagementPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     try {
       await createSource.mutateAsync({
-        ...formData,
+        title_en: formData.title_en,
+        title_ar: formData.title_ar || null,
+        author_en: formData.author_en,
+        author_ar: formData.author_ar || null,
         publication_year: formData.publication_year
           ? parseInt(formData.publication_year)
           : null,
         school_id: formData.school_id || null,
-      } as any);
+        description: formData.description || null,
+        is_primary_source: formData.is_primary_source,
+      });
       setFormData({
         title_en: "",
         title_ar: "",
@@ -46,8 +78,9 @@ export default function CorpusManagementPage() {
         is_primary_source: false,
       });
       setShowForm(false);
-    } catch (error) {
-      console.error("Failed to create source:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to create source";
+      setSubmitError(message);
     }
   };
 
@@ -64,6 +97,26 @@ export default function CorpusManagementPage() {
           {showForm ? "Cancel" : "+ Add Source"}
         </Button>
       </div>
+
+      {/* Error Display */}
+      {submitError && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to create source</p>
+              <p className="text-red-600 text-sm mt-1">{submitError}</p>
+            </div>
+            <button
+              onClick={() => setSubmitError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Add Source Form */}
       {showForm && (
@@ -199,7 +252,7 @@ export default function CorpusManagementPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {sources?.map((source: any) => (
+          {sources?.map((source: Source) => (
             <Card key={source.id} padding="md">
               <div className="flex items-start justify-between">
                 <div>

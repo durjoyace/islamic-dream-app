@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -15,6 +16,18 @@ import {
 } from "@islamic-dream/ui";
 import { useLanguage } from "@islamic-dream/i18n";
 import type { FidelityLevel, ReviewStatus, Citation } from "@islamic-dream/types";
+
+interface ScholarReview {
+  id: string;
+  scholar_id: string;
+  status: string;
+  scholar_notes: string | null;
+  revised_interpretation: string | null;
+  reviewed_at: string | null;
+  scholar: {
+    display_name: string;
+  } | null;
+}
 
 function formatDate(dateString: string, language: string): string {
   const date = new Date(dateString);
@@ -52,14 +65,18 @@ export default function DreamDetailPage() {
   const { data: dream, isLoading, refetch } = useDreamById(dreamId);
   const requestReview = useRequestScholarReview();
 
+  const [reviewRequestError, setReviewRequestError] = useState<string | null>(null);
+
   const isRTL = language === "ar" || language === "ur";
 
   const handleRequestReview = async () => {
+    setReviewRequestError(null);
     try {
       await requestReview.mutateAsync(dreamId);
       refetch();
-    } catch (error) {
-      console.error("Failed to request review:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to request review";
+      setReviewRequestError(message);
     }
   };
 
@@ -208,13 +225,33 @@ export default function DreamDetailPage() {
         </Card>
       )}
 
+      {/* Error Display */}
+      {reviewRequestError && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to request review</p>
+              <p className="text-red-600 text-sm mt-1">{reviewRequestError}</p>
+            </div>
+            <button
+              onClick={() => setReviewRequestError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Scholar Review Section */}
       {dream.reviews && dream.reviews.length > 0 && (
         <Card padding="lg" className="mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">
             Scholar Review
           </h2>
-          {dream.reviews.map((review: any) => (
+          {dream.reviews.map((review: ScholarReview) => (
             <div key={review.id} className="border-l-4 border-primary-500 pl-4">
               <div className="flex items-center gap-2 mb-2">
                 <Badge variant="success">

@@ -8,13 +8,33 @@ import {
 } from "@islamic-dream/api-client";
 import { Card, Button, Input, Spinner, Badge } from "@islamic-dream/ui";
 
+interface SymbolFormData {
+  name_en: string;
+  name_ar: string;
+  slug: string;
+  category: string;
+  description_en: string;
+  description_ar: string;
+}
+
+interface Symbol {
+  id: string;
+  name_en: string;
+  name_ar: string | null;
+  slug: string;
+  category: string | null;
+  description_en: string | null;
+  description_ar: string | null;
+}
+
 export default function SymbolsManagementPage() {
   const { data: symbolsData, isLoading } = useSymbolSearch({ query: "" });
   const { data: categories } = useSymbolCategories();
   const createSymbol = useCreateSymbol();
 
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [formData, setFormData] = useState<SymbolFormData>({
     name_en: "",
     name_ar: "",
     slug: "",
@@ -25,12 +45,16 @@ export default function SymbolsManagementPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     try {
       await createSymbol.mutateAsync({
-        ...formData,
+        name_en: formData.name_en,
+        name_ar: formData.name_ar || null,
         slug: formData.slug || formData.name_en.toLowerCase().replace(/\s+/g, "-"),
         category: formData.category || null,
-      } as any);
+        description_en: formData.description_en || null,
+        description_ar: formData.description_ar || null,
+      });
       setFormData({
         name_en: "",
         name_ar: "",
@@ -40,8 +64,9 @@ export default function SymbolsManagementPage() {
         description_ar: "",
       });
       setShowForm(false);
-    } catch (error) {
-      console.error("Failed to create symbol:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to create symbol";
+      setSubmitError(message);
     }
   };
 
@@ -60,6 +85,26 @@ export default function SymbolsManagementPage() {
           {showForm ? "Cancel" : "+ Add Symbol"}
         </Button>
       </div>
+
+      {/* Error Display */}
+      {submitError && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <div className="flex items-start gap-3">
+            <span className="text-red-500 text-xl">&#9888;</span>
+            <div className="flex-1">
+              <p className="text-red-700 font-medium">Failed to create symbol</p>
+              <p className="text-red-600 text-sm mt-1">{submitError}</p>
+            </div>
+            <button
+              onClick={() => setSubmitError(null)}
+              className="text-red-400 hover:text-red-600"
+              aria-label="Dismiss error"
+            >
+              &#10005;
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Add Symbol Form */}
       {showForm && (
@@ -168,7 +213,7 @@ export default function SymbolsManagementPage() {
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          {symbols.map((symbol: any) => (
+          {symbols.map((symbol: Symbol) => (
             <Card key={symbol.id} padding="md">
               <div className="flex items-start justify-between">
                 <div>
