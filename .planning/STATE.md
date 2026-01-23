@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 3 of 6 (Payment Flows & Onboarding)
-Plan: 4 of 5 in current phase (03-01, 03-03, 03-04 complete; 03-02, 03-05 remaining)
+Plan: 5 of 5 in current phase (03-01, 03-03, 03-04, 03-05 complete; 03-02 remaining)
 Status: In progress
-Last activity: 2026-01-23 - Completed 03-03-PLAN.md (Mobile Purchase Flow)
+Last activity: 2026-01-23 - Completed 03-05-PLAN.md (Purchase History & Webhook Tests)
 
-Progress: [████████░░] 40% (8 of ~20 plans)
+Progress: [████████░░] 45% (9 of ~20 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 5.6 min
-- Total execution time: 0.75 hours
+- Total plans completed: 9
+- Average duration: 8.3 min
+- Total execution time: 1.25 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [████████░░] 40% (8 of ~20 plans)
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
-| 3 | 3 | 13 min | 4.3 min |
+| 3 | 4 | 42 min | 10.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 2 min, 3 min, 2 min, 3 min, 8 min
-- Trend: Fast execution
+- Last 5 plans: 3 min, 2 min, 3 min, 8 min, 29 min
+- Trend: Steady execution
 
 *Updated after each plan completion*
 
@@ -64,6 +64,9 @@ Recent decisions affecting current work:
 | 2026-01-23 | Three-step onboarding: welcome -> school -> language | Value proposition first, then personalization | 03-04 |
 | 2026-01-23 | RevenueCat init continues without API keys | Enables development without RevenueCat dashboard setup | 03-03 |
 | 2026-01-23 | Restore purchases button for Apple compliance | Required by App Store guidelines | 03-03 |
+| 2026-01-23 | Purchases sorted by descending date | Most recent first for better UX | 03-05 |
+| 2026-01-23 | Amount stored in cents, formatted on display | Avoid floating point issues, use Intl.NumberFormat | 03-05 |
+| 2026-01-23 | Stripe webhook signature tests as unit tests | Can't generate valid signatures without secret | 03-05 |
 
 ### Pending Todos
 
@@ -82,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-23 19:52 UTC
-Stopped at: Completed 03-03-PLAN.md (Mobile Purchase Flow)
-Resume file: None - continue with 03-02-PLAN.md or 03-05-PLAN.md
+Last session: 2026-01-23 21:55 UTC
+Stopped at: Completed 03-05-PLAN.md (Purchase History & Webhook Tests)
+Resume file: None - continue with 03-02-PLAN.md to complete Phase 3
