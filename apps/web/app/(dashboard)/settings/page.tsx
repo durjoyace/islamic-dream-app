@@ -26,26 +26,33 @@ export default function SettingsPage() {
   );
   const [selectedLanguage, setSelectedLanguage] = useState<Language>("en");
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (profile) {
+    if (profile && schools) {
       setDisplayName(profile.display_name || "");
-      setSelectedSchool(profile.preferred_school as SchoolOfThought | null);
+      // Find the matching school by ID to get its slug
+      const matchingSchool = schools.find(s => s.id === profile.preferred_school_id);
+      setSelectedSchool((matchingSchool?.slug as SchoolOfThought) || null);
       setSelectedLanguage((profile.preferred_language as Language) || "en");
     }
-  }, [profile]);
+  }, [profile, schools]);
 
   const handleSave = async () => {
+    setSaveError(null);
     try {
+      // Find the school ID from the selected slug
+      const school = schools?.find(s => s.slug === selectedSchool);
       await updateProfile.mutateAsync({
         display_name: displayName,
-        preferred_school: selectedSchool || undefined,
+        preferred_school_id: school?.id || null,
         preferred_language: selectedLanguage,
       });
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
-    } catch (error) {
-      console.error("Failed to save settings:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to save settings";
+      setSaveError(message);
     }
   };
 
@@ -64,6 +71,12 @@ export default function SettingsPage() {
       {saved && (
         <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
           Settings saved successfully!
+        </div>
+      )}
+
+      {saveError && (
+        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+          {saveError}
         </div>
       )}
 
