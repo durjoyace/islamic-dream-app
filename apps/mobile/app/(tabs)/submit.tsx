@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -14,6 +14,7 @@ import {
   useSubmitDream,
   useSchoolsOfThought,
   useUserProfile,
+  useCanInterpret,
 } from "@islamic-dream/api-client";
 import type { SchoolOfThought } from "@islamic-dream/types";
 
@@ -22,6 +23,7 @@ export default function SubmitDreamScreen() {
   const { data: schools } = useSchoolsOfThought();
   const { data: profile } = useUserProfile();
   const submitDream = useSubmitDream();
+  const { canInterpret, isLoading: creditsLoading, entitlements } = useCanInterpret();
 
   const [dreamText, setDreamText] = useState("");
   const [context, setContext] = useState("");
@@ -29,6 +31,32 @@ export default function SubmitDreamScreen() {
     (profile?.preferred_school as SchoolOfThought) || null
   );
   const [requestReview, setRequestReview] = useState(false);
+
+  // Redirect to purchase screen if user has no credits
+  useEffect(() => {
+    if (!creditsLoading && !canInterpret) {
+      router.push("/purchase" as any);
+    }
+  }, [creditsLoading, canInterpret, router]);
+
+  // Show loading while checking credits
+  if (creditsLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#166534" />
+        <Text style={styles.loadingText}>Checking credits...</Text>
+      </View>
+    );
+  }
+
+  // Don't render form if no credits (will redirect)
+  if (!canInterpret) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#166534" />
+      </View>
+    );
+  }
 
   const handleSubmit = async () => {
     if (!dreamText || dreamText.length < 10) {
@@ -144,6 +172,15 @@ export default function SubmitDreamScreen() {
           </View>
         </TouchableOpacity>
 
+        {/* Credit Warning */}
+        {entitlements?.interpretation_credits === 1 && (
+          <View style={styles.creditWarning}>
+            <Text style={styles.creditWarningText}>
+              This will use your last credit
+            </Text>
+          </View>
+        )}
+
         {/* Submit Button */}
         <TouchableOpacity
           style={[
@@ -168,6 +205,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f3f4f6",
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f3f4f6",
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: "#6b7280",
   },
   content: {
     padding: 16,
@@ -288,5 +336,16 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 16,
     fontWeight: "600",
+  },
+  creditWarning: {
+    backgroundColor: "#fef3c7",
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 16,
+  },
+  creditWarningText: {
+    color: "#92400e",
+    fontSize: 14,
+    textAlign: "center",
   },
 });
