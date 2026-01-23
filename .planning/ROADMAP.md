@@ -79,11 +79,11 @@ Plans:
   1. User can purchase scholar review as add-on during or after interpretation
   2. Scholar-reviewed interpretations display verified badge
   3. User receives notification when scholar review is complete
-**Plans**: TBD
+**Plans**: 2 plans (Wave 1: 04-01 | Wave 2: 04-02)
 
 Plans:
-- [ ] 04-01: Scholar review purchase flow and request system
-- [ ] 04-02: Scholar notification and completion flow
+- [ ] 04-01-PLAN.md - Scholar review purchase flow (database migration, Stripe webhook extension, checkout API, entitlements hook)
+- [ ] 04-02-PLAN.md - Notification system and verified badge (database trigger, realtime notifications, ScholarVerifiedBadge component)
 
 ### Phase 5: Engagement & Growth
 **Goal**: Users stay engaged through streaks and patterns, and help grow the platform through referrals
@@ -138,7 +138,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation & Stability | 3/3 | **Complete** | 2026-01-23 |
 | 2. Payment Infrastructure | 2/2 | **Complete** | 2026-01-23 |
 | 3. Payment Flows & Onboarding | 6/6 | **Complete** | 2026-01-23 |
-| 4. Scholar Review | 0/2 | Not started | - |
+| 4. Scholar Review | 0/2 | Ready | - |
 | 5. Engagement & Growth | 0/5 | Not started | - |
 | 6. Premium Polish & Launch | 0/5 | Not started | - |
 
@@ -148,4 +148,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 - Phase 3 complete (all 6 plans executed)*
+*Last updated: 2026-01-23 - Phase 4 planned (2 plans created)*
