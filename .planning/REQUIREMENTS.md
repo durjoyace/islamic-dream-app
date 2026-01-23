@@ -145,14 +145,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Pending |
 | AUTH-05 | - | Existing |
-| ONBD-01 | Phase 3 | Pending |
-| ONBD-02 | Phase 3 | Pending |
-| ONBD-03 | Phase 3 | Pending |
-| PAY-01 | Phase 3 | Pending |
-| PAY-02 | Phase 3 | Pending |
-| PAY-03 | Phase 3 | Pending |
-| PAY-04 | Phase 3 | Pending |
-| PAY-05 | Phase 3 | Pending |
+| ONBD-01 | Phase 3 | Complete |
+| ONBD-02 | Phase 3 | Complete |
+| ONBD-03 | Phase 3 | Complete |
+| PAY-01 | Phase 3 | Complete |
+| PAY-02 | Phase 3 | Complete |
+| PAY-03 | Phase 3 | Complete |
+| PAY-04 | Phase 3 | Complete |
+| PAY-05 | Phase 3 | Complete |
 | PAY-06 | Phase 2 | Complete |
 | DREAM-01 | - | Existing |
 | DREAM-02 | - | Existing |
@@ -190,7 +190,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-06 | Phase 6 | Pending |
 | TECH-01 | Phase 2 | Complete |
 | TECH-02 | Phase 2 | Complete |
-| TECH-03 | Phase 3 | Pending |
+| TECH-03 | Phase 3 | Complete |
 | TECH-04 | Phase 1 | Pending |
 | TECH-05 | Phase 1 | Pending |
 | TECH-06 | Phase 6 | Pending |
