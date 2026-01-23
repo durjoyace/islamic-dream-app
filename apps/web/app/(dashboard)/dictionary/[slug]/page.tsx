@@ -15,7 +15,32 @@ import {
   InterpretationCard,
 } from "@islamic-dream/ui";
 import { useLanguage } from "@islamic-dream/i18n";
-import type { SchoolOfThought } from "@islamic-dream/types";
+import type { SchoolOfThought, Interpretation, Source } from "@islamic-dream/types";
+
+// Type for interpretation with joined data from the API
+interface InterpretationWithJoins {
+  id: string;
+  symbol_id: string;
+  school_id: string | null;
+  interpretation_en: string;
+  interpretation_ar?: string | null;
+  interpretation_ur?: string | null;
+  fidelity_level: string;
+  source: {
+    id: string;
+    title_en: string;
+    author_en: string;
+  };
+  school?: {
+    id: string;
+    name_en: string;
+    name_ar?: string | null;
+    name_ur?: string | null;
+  };
+}
+
+// Type expected by InterpretationCard
+type InterpretationCardData = Interpretation & { source?: Source };
 
 export default function SymbolDetailPage() {
   const params = useParams();
@@ -50,7 +75,8 @@ export default function SymbolDetailPage() {
     return symbol.description_en;
   };
 
-  const getSchoolName = (schoolId: string) => {
+  const getSchoolName = (schoolId: string | null) => {
+    if (!schoolId) return "";
     const school = schools?.find((s) => s.id === schoolId);
     if (!school) return "";
     if (language === "ar" && school.name_ar) return school.name_ar;
@@ -59,7 +85,8 @@ export default function SymbolDetailPage() {
   };
 
   const filteredInterpretations = symbol?.interpretations?.filter(
-    (interp) => !effectiveSchool || interp.school_id === effectiveSchool
+    (interp: InterpretationWithJoins) =>
+      !effectiveSchool || interp.school_id === effectiveSchool
   );
 
   const isRTL = language === "ar" || language === "ur";
@@ -178,11 +205,11 @@ export default function SymbolDetailPage() {
       {/* Interpretations List */}
       {filteredInterpretations && filteredInterpretations.length > 0 ? (
         <div className="space-y-4">
-          {filteredInterpretations.map((interpretation) => (
+          {filteredInterpretations.map((interpretation: InterpretationWithJoins) => (
             <InterpretationCard
               key={interpretation.id}
-              interpretation={interpretation}
-              schoolName={getSchoolName(interpretation.school_id)}
+              interpretation={interpretation as unknown as InterpretationCardData}
+              schoolName={getSchoolName(interpretation.school_id || "")}
               language={language as "en" | "ar" | "ur"}
               expanded={expandedInterpretation === interpretation.id}
               onToggle={() =>

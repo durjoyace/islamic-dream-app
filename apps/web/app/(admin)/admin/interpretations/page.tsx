@@ -7,7 +7,7 @@ import {
   useSchoolsOfThought,
   useCreateInterpretation,
 } from "@islamic-dream/api-client";
-import { Card, Button, Input, Spinner, Badge } from "@islamic-dream/ui";
+import { Card, Button, Input, Spinner } from "@islamic-dream/ui";
 
 export default function InterpretationsManagementPage() {
   const { data: symbolsData, isLoading: symbolsLoading } = useSymbolSearch({ query: "" });
@@ -56,7 +56,7 @@ export default function InterpretationsManagementPage() {
     }
   };
 
-  const symbols = symbolsData?.symbols || [];
+  const symbols = symbolsData?.pages.flatMap((page) => page.symbols) || [];
   const isLoading = symbolsLoading || sourcesLoading;
 
   return (

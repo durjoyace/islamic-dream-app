@@ -25,22 +25,25 @@ export default function OnboardingPage() {
     null
   );
   const [selectedLanguage, setSelectedLanguage] = useState<Language>("en");
-  const [skipSchool, setSkipSchool] = useState(false);
 
   const handleComplete = async () => {
     try {
+      // Find the school ID from the selected slug
+      const school = selectedSchool
+        ? schools?.find(s => s.slug === selectedSchool)
+        : null;
       await completeOnboarding.mutateAsync({
-        preferredSchool: selectedSchool!,
+        preferredSchool: school ? { id: school.id } : null,
         preferredLanguage: selectedLanguage,
       });
       router.push("/dictionary");
-    } catch (error) {
-      console.error("Failed to complete onboarding:", error);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to complete onboarding";
+      console.error("Failed to complete onboarding:", message);
     }
   };
 
   const handleSkipSchool = () => {
-    setSkipSchool(true);
     setStep("language");
   };
 

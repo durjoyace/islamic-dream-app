@@ -19,7 +19,7 @@ export default function SubmitDreamPage() {
   const submitDream = useSubmitDream();
 
   const [submitted, setSubmitted] = useState(false);
-  const [dreamId, setDreamId] = useState<string | null>(null);
+  const [, setDreamId] = useState<string | null>(null);
 
   const handleSubmit = async (data: DreamSubmissionInput) => {
     try {

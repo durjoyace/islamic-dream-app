@@ -45,7 +45,7 @@ export default function SymbolsManagementPage() {
     }
   };
 
-  const symbols = symbolsData?.symbols || [];
+  const symbols = symbolsData?.pages.flatMap((page) => page.symbols) || [];
 
   return (
     <div>

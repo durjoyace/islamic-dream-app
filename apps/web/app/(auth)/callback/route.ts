@@ -28,7 +28,7 @@ export async function GET(request: Request) {
           .from("app_users")
           .select("onboarding_completed")
           .eq("auth_id", user.id)
-          .single();
+          .single() as { data: { onboarding_completed: boolean } | null };
 
         if (appUser && !appUser.onboarding_completed) {
           return NextResponse.redirect(
