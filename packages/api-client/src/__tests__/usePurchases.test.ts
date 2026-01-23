@@ -62,7 +62,7 @@ describe("usePurchases", () => {
       signUp: vi.fn(),
       signOut: vi.fn(),
       signInWithGoogle: vi.fn(),
-    } as ReturnType<typeof useAuth>);
+    } as any);
   });
 
   afterEach(() => {
@@ -71,7 +71,7 @@ describe("usePurchases", () => {
 
   it("returns empty array when user has no purchases", async () => {
     const mockChain = createMockQueryChain([]);
-    vi.mocked(supabase!.from).mockReturnValue(mockChain as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase!.from).mockReturnValue(mockChain as any);
 
     const { result } = renderHook(() => usePurchases(), {
       wrapper: createWrapper(),
@@ -116,7 +116,7 @@ describe("usePurchases", () => {
     ];
 
     const mockChain = createMockQueryChain(mockPurchases);
-    vi.mocked(supabase!.from).mockReturnValue(mockChain as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase!.from).mockReturnValue(mockChain as any);
 
     const { result } = renderHook(() => usePurchases(), {
       wrapper: createWrapper(),
@@ -133,7 +133,7 @@ describe("usePurchases", () => {
   it("handles query errors gracefully", async () => {
     const mockError = { message: "Database error", code: "PGRST001" };
     const mockChain = createMockQueryChain(null, mockError);
-    vi.mocked(supabase!.from).mockReturnValue(mockChain as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase!.from).mockReturnValue(mockChain as any);
 
     const { result } = renderHook(() => usePurchases(), {
       wrapper: createWrapper(),
@@ -155,7 +155,7 @@ describe("usePurchases", () => {
       signUp: vi.fn(),
       signOut: vi.fn(),
       signInWithGoogle: vi.fn(),
-    } as ReturnType<typeof useAuth>);
+    } as any);
 
     const { result } = renderHook(() => usePurchases(), {
       wrapper: createWrapper(),
@@ -167,7 +167,7 @@ describe("usePurchases", () => {
 
   it("queries the correct table with user_auth_id", async () => {
     const mockChain = createMockQueryChain([]);
-    vi.mocked(supabase!.from).mockReturnValue(mockChain as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase!.from).mockReturnValue(mockChain as any);
 
     renderHook(() => usePurchases(), {
       wrapper: createWrapper(),
