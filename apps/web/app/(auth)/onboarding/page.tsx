@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   useCompleteOnboarding,
   useSchoolsOfThought,
+  useEntitlements,
 } from "@islamic-dream/api-client";
 import { Button, Card, SchoolSelector } from "@islamic-dream/ui";
 import type { SchoolOfThought, Language } from "@islamic-dream/types";
@@ -18,9 +19,10 @@ const languages = [
 export default function OnboardingPage() {
   const router = useRouter();
   const { data: schools, isLoading: schoolsLoading } = useSchoolsOfThought();
+  const { data: entitlements } = useEntitlements();
   const completeOnboarding = useCompleteOnboarding();
 
-  const [step, setStep] = useState<"school" | "language">("school");
+  const [step, setStep] = useState<"welcome" | "school" | "language">("welcome");
   const [selectedSchool, setSelectedSchool] = useState<SchoolOfThought | null>(
     null
   );
@@ -30,7 +32,7 @@ export default function OnboardingPage() {
     try {
       // Find the school ID from the selected slug
       const school = selectedSchool
-        ? schools?.find(s => s.slug === selectedSchool)
+        ? schools?.find((s) => s.slug === selectedSchool)
         : null;
       await completeOnboarding.mutateAsync({
         preferredSchool: school ? { id: school.id } : null,
@@ -38,18 +40,9 @@ export default function OnboardingPage() {
       });
       router.push("/dictionary");
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to complete onboarding";
+      const message =
+        err instanceof Error ? err.message : "Failed to complete onboarding";
       console.error("Failed to complete onboarding:", message);
-    }
-  };
-
-  const handleSkipSchool = () => {
-    setStep("language");
-  };
-
-  const handleSchoolNext = () => {
-    if (selectedSchool) {
-      setStep("language");
     }
   };
 
@@ -69,6 +62,11 @@ export default function OnboardingPage() {
       <div className="flex items-center justify-center gap-2 mb-8">
         <div
           className={`w-3 h-3 rounded-full ${
+            step === "welcome" ? "bg-primary-600" : "bg-primary-200"
+          }`}
+        />
+        <div
+          className={`w-3 h-3 rounded-full ${
             step === "school" ? "bg-primary-600" : "bg-primary-200"
           }`}
         />
@@ -79,6 +77,78 @@ export default function OnboardingPage() {
         />
       </div>
 
+      {/* Welcome Step */}
+      {step === "welcome" && (
+        <>
+          <div className="text-center mb-8">
+            <div className="text-6xl mb-6">&#x1F319;</div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">
+              Assalamu Alaikum
+            </h1>
+            <p className="text-xl text-gray-700 mb-2">
+              Welcome to Islamic Dream Interpretation
+            </p>
+            <p className="text-gray-600">
+              Discover the meaning of your dreams through the wisdom of Islamic
+              scholarship
+            </p>
+          </div>
+
+          <div className="space-y-4 mb-8">
+            <div className="flex items-start gap-3 p-4 bg-primary-50 rounded-lg">
+              <span className="text-primary-600 text-xl">&#x1F4D6;</span>
+              <div>
+                <h3 className="font-medium text-gray-900">
+                  Scholarly Interpretations
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Based on classical works by Ibn Sirin, Al-Nabulsi, and other
+                  scholars
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 p-4 bg-primary-50 rounded-lg">
+              <span className="text-primary-600 text-xl">&#x1F3DB;</span>
+              <div>
+                <h3 className="font-medium text-gray-900">
+                  Your School of Thought
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Interpretations aligned with your Islamic tradition
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 p-4 bg-primary-50 rounded-lg">
+              <span className="text-primary-600 text-xl">&#x1F381;</span>
+              <div>
+                <h3 className="font-medium text-gray-900">
+                  Your First Interpretation is Free
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Experience the value before purchasing more credits
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {entitlements && entitlements.interpretation_credits > 0 && (
+            <div className="text-center mb-6 text-sm text-green-600 bg-green-50 py-2 px-4 rounded-lg">
+              You have {entitlements.interpretation_credits} free credit ready
+              to use!
+            </div>
+          )}
+
+          <Button
+            variant="primary"
+            className="w-full"
+            onClick={() => setStep("school")}
+          >
+            Get Started
+          </Button>
+        </>
+      )}
+
+      {/* School Step */}
       {step === "school" && (
         <>
           <div className="text-center mb-8">
@@ -101,14 +171,17 @@ export default function OnboardingPage() {
           <div className="mt-8 flex items-center justify-between">
             <button
               type="button"
-              onClick={handleSkipSchool}
+              onClick={() => {
+                setSelectedSchool(null);
+                setStep("language");
+              }}
               className="text-gray-500 hover:text-gray-700"
             >
               I prefer general interpretations
             </button>
             <Button
               variant="primary"
-              onClick={handleSchoolNext}
+              onClick={() => setStep("language")}
               disabled={!selectedSchool}
             >
               Next
@@ -117,6 +190,7 @@ export default function OnboardingPage() {
         </>
       )}
 
+      {/* Language Step */}
       {step === "language" && (
         <>
           <div className="text-center mb-8">
@@ -157,10 +231,7 @@ export default function OnboardingPage() {
           </div>
 
           <div className="mt-8 flex items-center justify-between">
-            <Button
-              variant="ghost"
-              onClick={() => setStep("school")}
-            >
+            <Button variant="ghost" onClick={() => setStep("school")}>
               Back
             </Button>
             <Button
