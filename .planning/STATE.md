@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 2 of 6 (Payment Infrastructure)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-01-23 - Completed 02-01-PLAN.md (Entitlements & Webhook)
+Last activity: 2026-01-23 - Completed 02-02-PLAN.md (Auth & Payment Testing)
 
-Progress: [████░░░░░░] 22% (4 of ~18 plans)
+Progress: [█████░░░░░] 28% (5 of ~18 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 8 min
-- Total execution time: 0.53 hours
+- Total plans completed: 5
+- Average duration: 7 min
+- Total execution time: 0.58 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
-| 2 | 1 | 2 min | 2 min |
+| 2 | 2 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 9 min, 9 min, 12 min, 2 min
+- Last 5 plans: 9 min, 9 min, 12 min, 2 min, 3 min
 - Trend: Fast execution
 
 *Updated after each plan completion*
@@ -55,6 +55,8 @@ Recent decisions affecting current work:
 | 2026-01-23 | Entitlement idempotency via (user_auth_id, entitlement_id) | Safe upserts from webhook retries | 02-01 |
 | 2026-01-23 | CANCELLATION preserves access, EXPIRATION revokes | Per RevenueCat semantics | 02-01 |
 | 2026-01-23 | Demo mode provides 1 free interpretation credit | Enables development + free tier concept | 02-01 |
+| 2026-01-23 | happy-dom over jsdom for test environment | Lighter weight, faster test execution | 02-02 |
+| 2026-01-23 | Deno tests skip gracefully when Supabase not running | CI compatibility without full stack | 02-02 |
 
 ### Pending Todos
 
@@ -64,13 +66,14 @@ None yet.
 
 - **Research flag (Phase 3):** Scholar queue management needs design decisions
 - **Research flag (Phase 5):** Paywall timing needs A/B testing framework
-- **Codebase concern:** No test coverage exists (TECH-01, TECH-02, TECH-03)
+- **Resolved (02-02):** Auth tests (TECH-01) and payment tests (TECH-02) now exist
+- **Codebase concern:** AI interpretation tests needed (TECH-03)
 - **User setup required:** Google OAuth needs Google Cloud Console configuration
 - **User setup required:** Sentry needs project creation and DSN configuration
 - **User setup required:** RevenueCat needs project creation and webhook configuration
 
 ## Session Continuity
 
-Last session: 2026-01-23 19:04 UTC
-Stopped at: Completed 02-01-PLAN.md (Entitlements & Webhook)
-Resume file: None - ready for 02-02-PLAN.md
+Last session: 2026-01-23 19:09 UTC
+Stopped at: Completed 02-02-PLAN.md (Auth & Payment Testing)
+Resume file: None - ready for 02-03-PLAN.md
