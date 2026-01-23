@@ -20,7 +20,7 @@ vi.mock("../supabase", () => ({
 
 // Import after mock is set up
 import { useAuth } from "../hooks/useAuth";
-import { supabase, isDemoMode } from "../supabase";
+import { supabase } from "../supabase";
 
 // Test wrapper with QueryClientProvider
 function createWrapper() {
@@ -175,9 +175,9 @@ describe("useAuth", () => {
       error: null,
     });
     vi.mocked(supabase!.auth.signInWithPassword).mockResolvedValue({
-      data: { user: null, session: null },
+      data: { user: null as any, session: null },
       error: null,
-    });
+    } as any);
 
     const { result } = renderHook(() => useAuth(), {
       wrapper: createWrapper(),
