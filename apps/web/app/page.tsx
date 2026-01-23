@@ -99,14 +99,23 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="container-app py-8 border-t border-gray-200 mt-20">
-        <div className="flex items-center justify-between text-sm text-gray-500">
-          <p>© 2024 Islamic Dream Interpretation. All rights reserved.</p>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+          <p>
+            &copy; {new Date().getFullYear()} Islamic Dream Interpretation. All
+            rights reserved.
+          </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-gray-700">
               Privacy
             </Link>
             <Link href="/terms" className="hover:text-gray-700">
               Terms
+            </Link>
+            <Link href="/about" className="hover:text-gray-700">
+              About
+            </Link>
+            <Link href="/contact" className="hover:text-gray-700">
+              Contact
             </Link>
           </div>
         </div>
