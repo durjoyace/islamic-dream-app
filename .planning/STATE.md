@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Structured, scholarly-grounded dream interpretation that respects Islamic traditions and tracks spiritual growth over time.
-**Current focus:** Phase 2 - Payment Infrastructure (next)
+**Current focus:** Phase 2 - Payment Infrastructure (in progress)
 
 ## Current Position
 
-Phase: 1 of 6 (Foundation & Stability) - COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase complete
-Last activity: 2026-01-23 - Completed 01-03-PLAN.md (Error Monitoring & Technical Foundation)
+Phase: 2 of 6 (Payment Infrastructure)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-01-23 - Completed 02-01-PLAN.md (Entitlements & Webhook)
 
-Progress: [███░░░░░░░] 17% (3 of ~18 plans)
+Progress: [████░░░░░░] 22% (4 of ~18 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 10 min
-- Total execution time: 0.50 hours
+- Total plans completed: 4
+- Average duration: 8 min
+- Total execution time: 0.53 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
+| 2 | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 9 min, 9 min, 12 min
-- Trend: Consistent
+- Last 5 plans: 9 min, 9 min, 12 min, 2 min
+- Trend: Fast execution
 
 *Updated after each plan completion*
 
@@ -51,6 +52,9 @@ Recent decisions affecting current work:
 | 2026-01-23 | Sentry error filtering for expected errors | Exclude auth errors and demo mode errors to reduce noise | 01-03 |
 | 2026-01-23 | Error display pattern: red-50 bg + dismiss button | Consistent UX for error states across app | 01-03 |
 | 2026-01-23 | Typed mutation input interfaces in useAdmin.ts | TypeScript strict compliance, reusable by consumers | 01-03 |
+| 2026-01-23 | Entitlement idempotency via (user_auth_id, entitlement_id) | Safe upserts from webhook retries | 02-01 |
+| 2026-01-23 | CANCELLATION preserves access, EXPIRATION revokes | Per RevenueCat semantics | 02-01 |
+| 2026-01-23 | Demo mode provides 1 free interpretation credit | Enables development + free tier concept | 02-01 |
 
 ### Pending Todos
 
@@ -63,9 +67,10 @@ None yet.
 - **Codebase concern:** No test coverage exists (TECH-01, TECH-02, TECH-03)
 - **User setup required:** Google OAuth needs Google Cloud Console configuration
 - **User setup required:** Sentry needs project creation and DSN configuration
+- **User setup required:** RevenueCat needs project creation and webhook configuration
 
 ## Session Continuity
 
-Last session: 2026-01-23 18:22 UTC
-Stopped at: Completed 01-03-PLAN.md - Phase 1 complete
-Resume file: None - ready for Phase 2
+Last session: 2026-01-23 19:04 UTC
+Stopped at: Completed 02-01-PLAN.md (Entitlements & Webhook)
+Resume file: None - ready for 02-02-PLAN.md
