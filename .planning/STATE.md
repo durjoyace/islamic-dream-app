@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 3 of 6 (Payment Flows & Onboarding)
-Plan: 4 of 5 in current phase
+Plan: 4 of 5 in current phase (03-01, 03-03, 03-04 complete; 03-02, 03-05 remaining)
 Status: In progress
-Last activity: 2026-01-23 - Completed 03-04-PLAN.md (Welcome Flow & Free Credit)
+Last activity: 2026-01-23 - Completed 03-03-PLAN.md (Mobile Purchase Flow)
 
-Progress: [███████░░░] 35% (7 of ~20 plans)
+Progress: [████████░░] 40% (8 of ~20 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 5.7 min
-- Total execution time: 0.67 hours
+- Total plans completed: 8
+- Average duration: 5.6 min
+- Total execution time: 0.75 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [███████░░░] 35% (7 of ~20 plans)
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
-| 3 | 2 | 5 min | 2.5 min |
+| 3 | 3 | 13 min | 4.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 12 min, 2 min, 3 min, 2 min, 3 min
+- Last 5 plans: 2 min, 3 min, 2 min, 3 min, 8 min
 - Trend: Fast execution
 
 *Updated after each plan completion*
@@ -62,6 +62,8 @@ Recent decisions affecting current work:
 | 2026-01-23 | Return 200 on missing user_id | Prevents Stripe retries when checkout session lacks user metadata | 03-01 |
 | 2026-01-23 | Welcome credit via database trigger | Ensures every new user automatically receives credit on app_users insert | 03-04 |
 | 2026-01-23 | Three-step onboarding: welcome -> school -> language | Value proposition first, then personalization | 03-04 |
+| 2026-01-23 | RevenueCat init continues without API keys | Enables development without RevenueCat dashboard setup | 03-03 |
+| 2026-01-23 | Restore purchases button for Apple compliance | Required by App Store guidelines | 03-03 |
 
 ### Pending Todos
 
@@ -80,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-23 19:38 UTC
-Stopped at: Completed 03-04-PLAN.md (Welcome Flow & Free Credit)
-Resume file: None - continue with 03-02-PLAN.md or 03-03-PLAN.md or 03-05-PLAN.md
+Last session: 2026-01-23 19:52 UTC
+Stopped at: Completed 03-03-PLAN.md (Mobile Purchase Flow)
+Resume file: None - continue with 03-02-PLAN.md or 03-05-PLAN.md
