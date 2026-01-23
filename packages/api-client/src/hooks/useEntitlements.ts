@@ -6,6 +6,7 @@ import { useAuth } from "./useAuth";
 export interface UserEntitlements {
   has_premium: boolean;
   interpretation_credits: number;
+  scholar_review_credits: number;
   expires_at?: string;
 }
 
@@ -27,12 +28,14 @@ interface EntitlementRow {
 const DEMO_ENTITLEMENTS: UserEntitlements = {
   has_premium: false,
   interpretation_credits: 1, // 1 free credit for demo
+  scholar_review_credits: 0,
   expires_at: undefined,
 };
 
 // Known entitlement IDs (should match RevenueCat config)
 const PREMIUM_ENTITLEMENT_ID = "premium_access";
 const CREDIT_ENTITLEMENT_ID = "interpretation_credit";
+const SCHOLAR_REVIEW_CREDIT_ID = "scholar_review_credit";
 
 /**
  * Hook to query user entitlements from the database.
@@ -74,10 +77,14 @@ export function useEntitlements() {
       const creditEntitlements = entitlements.filter(
         (e) => e.entitlement_id === CREDIT_ENTITLEMENT_ID
       );
+      const scholarReviewCredits = entitlements.filter(
+        (e) => e.entitlement_id === SCHOLAR_REVIEW_CREDIT_ID
+      );
 
       return {
         has_premium: !!premiumEntitlement,
         interpretation_credits: creditEntitlements.length,
+        scholar_review_credits: scholarReviewCredits.length,
         expires_at: premiumEntitlement?.expires_at || undefined,
       };
     },
@@ -103,5 +110,22 @@ export function useCanInterpret() {
     isLoading,
     error,
     entitlements,
+  };
+}
+
+/**
+ * Convenience hook for checking if user can request a scholar review.
+ * User needs at least 1 scholar review credit.
+ */
+export function useCanRequestScholarReview() {
+  const { data: entitlements, isLoading, error } = useEntitlements();
+
+  const canRequest = (entitlements?.scholar_review_credits ?? 0) > 0;
+
+  return {
+    canRequest,
+    creditsRemaining: entitlements?.scholar_review_credits ?? 0,
+    isLoading,
+    error,
   };
 }
