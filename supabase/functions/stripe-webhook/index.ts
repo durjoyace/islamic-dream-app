@@ -113,22 +113,62 @@ serve(async (req) => {
         );
       }
 
-      // Grant credit entitlement
-      const { error: entitlementError } = await supabase
-        .from("user_entitlements")
-        .insert({
-          user_auth_id: userId,
-          entitlement_id: "interpretation_credit",
-          product_id: session.metadata?.price_id || null,
-          is_active: true,
-          store: "STRIPE",
-          environment: "PRODUCTION",
-          last_event_type: "CHECKOUT_COMPLETED",
-        });
+      // Determine product type and grant appropriate entitlement
+      const productType = session.metadata?.product_type;
 
-      if (entitlementError) {
-        // Log error but continue to record purchase
-        console.error("Failed to grant entitlement:", entitlementError);
+      if (productType === "scholar_review") {
+        // Grant scholar review credit entitlement
+        const { error: entitlementError } = await supabase
+          .from("user_entitlements")
+          .insert({
+            user_auth_id: userId,
+            entitlement_id: "scholar_review_credit",
+            product_id: session.metadata?.price_id || null,
+            is_active: true,
+            store: "STRIPE",
+            environment: "PRODUCTION",
+            last_event_type: "CHECKOUT_COMPLETED",
+          });
+
+        if (entitlementError) {
+          console.error("Failed to grant scholar review credit:", entitlementError);
+        }
+
+        // If dream_id provided in metadata, auto-consume credit and request review
+        const dreamId = session.metadata?.dream_id;
+        if (dreamId) {
+          const { error: consumeError } = await supabase.rpc(
+            "consume_scholar_review_credit",
+            {
+              p_user_auth_id: userId,
+              p_dream_id: dreamId,
+            }
+          );
+
+          if (consumeError) {
+            console.error("Failed to auto-consume scholar review credit:", consumeError);
+          } else {
+            console.log(`Auto-consumed scholar review credit for dream ${dreamId}`);
+          }
+        }
+      } else {
+        // Default: Grant interpretation credit entitlement
+        const { error: entitlementError } = await supabase
+          .from("user_entitlements")
+          .insert({
+            user_auth_id: userId,
+            entitlement_id: "interpretation_credit",
+            product_id: session.metadata?.price_id || null,
+            is_active: true,
+            store: "STRIPE",
+            environment: "PRODUCTION",
+            last_event_type: "CHECKOUT_COMPLETED",
+          });
+
+        if (entitlementError) {
+          // Log error but continue to record purchase
+          console.error("Failed to grant entitlement:", entitlementError);
+        }
       }
 
       // Record purchase for receipt history
