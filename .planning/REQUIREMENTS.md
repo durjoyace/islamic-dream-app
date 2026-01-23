@@ -140,71 +140,81 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | — | Existing |
-| AUTH-02 | TBD | Pending |
-| AUTH-03 | TBD | Pending |
-| AUTH-04 | TBD | Pending |
-| AUTH-05 | — | Existing |
-| ONBD-01 | TBD | Pending |
-| ONBD-02 | TBD | Pending |
-| ONBD-03 | TBD | Pending |
-| PAY-01 | TBD | Pending |
-| PAY-02 | TBD | Pending |
-| PAY-03 | TBD | Pending |
-| PAY-04 | TBD | Pending |
-| PAY-05 | TBD | Pending |
-| PAY-06 | TBD | Pending |
-| DREAM-01 | — | Existing |
-| DREAM-02 | — | Existing |
-| DREAM-03 | — | Existing |
-| DREAM-04 | — | Existing |
-| DREAM-05 | — | Existing |
-| DREAM-06 | TBD | Pending |
-| PREM-01 | TBD | Pending |
-| PREM-02 | TBD | Pending |
-| PREM-03 | TBD | Pending |
-| RET-01 | TBD | Pending |
-| RET-02 | TBD | Pending |
-| RET-03 | TBD | Pending |
-| RET-04 | TBD | Pending |
-| RET-05 | TBD | Pending |
-| RET-06 | TBD | Pending |
-| GROW-01 | TBD | Pending |
-| GROW-02 | TBD | Pending |
-| GROW-03 | TBD | Pending |
-| GROW-04 | TBD | Pending |
-| GROW-05 | TBD | Pending |
-| DICT-01 | — | Existing |
-| DICT-02 | — | Existing |
-| DICT-03 | TBD | Pending |
-| DICT-04 | — | Existing |
-| LEGAL-01 | TBD | Pending |
-| LEGAL-02 | TBD | Pending |
-| LEGAL-03 | TBD | Pending |
-| LEGAL-04 | TBD | Pending |
-| UI-01 | TBD | Pending |
-| UI-02 | TBD | Pending |
-| UI-03 | TBD | Pending |
-| UI-04 | TBD | Pending |
-| UI-05 | TBD | Pending |
-| UI-06 | TBD | Pending |
-| TECH-01 | TBD | Pending |
-| TECH-02 | TBD | Pending |
-| TECH-03 | TBD | Pending |
-| TECH-04 | TBD | Pending |
-| TECH-05 | TBD | Pending |
-| TECH-06 | TBD | Pending |
-| FIX-01 | TBD | Pending |
-| FIX-02 | TBD | Pending |
-| FIX-03 | TBD | Pending |
-| FIX-04 | TBD | Pending |
+| AUTH-01 | - | Existing |
+| AUTH-02 | Phase 1 | Pending |
+| AUTH-03 | Phase 1 | Pending |
+| AUTH-04 | Phase 1 | Pending |
+| AUTH-05 | - | Existing |
+| ONBD-01 | Phase 3 | Pending |
+| ONBD-02 | Phase 3 | Pending |
+| ONBD-03 | Phase 3 | Pending |
+| PAY-01 | Phase 3 | Pending |
+| PAY-02 | Phase 3 | Pending |
+| PAY-03 | Phase 3 | Pending |
+| PAY-04 | Phase 3 | Pending |
+| PAY-05 | Phase 3 | Pending |
+| PAY-06 | Phase 2 | Pending |
+| DREAM-01 | - | Existing |
+| DREAM-02 | - | Existing |
+| DREAM-03 | - | Existing |
+| DREAM-04 | - | Existing |
+| DREAM-05 | - | Existing |
+| DREAM-06 | Phase 6 | Pending |
+| PREM-01 | Phase 4 | Pending |
+| PREM-02 | Phase 4 | Pending |
+| PREM-03 | Phase 4 | Pending |
+| RET-01 | Phase 5 | Pending |
+| RET-02 | Phase 5 | Pending |
+| RET-03 | Phase 5 | Pending |
+| RET-04 | Phase 5 | Pending |
+| RET-05 | Phase 5 | Pending |
+| RET-06 | Phase 5 | Pending |
+| GROW-01 | Phase 5 | Pending |
+| GROW-02 | Phase 5 | Pending |
+| GROW-03 | Phase 5 | Pending |
+| GROW-04 | Phase 5 | Pending |
+| GROW-05 | Phase 5 | Pending |
+| DICT-01 | - | Existing |
+| DICT-02 | - | Existing |
+| DICT-03 | Phase 6 | Pending |
+| DICT-04 | - | Existing |
+| LEGAL-01 | Phase 1 | Pending |
+| LEGAL-02 | Phase 1 | Pending |
+| LEGAL-03 | Phase 1 | Pending |
+| LEGAL-04 | Phase 1 | Pending |
+| UI-01 | Phase 6 | Pending |
+| UI-02 | Phase 6 | Pending |
+| UI-03 | Phase 6 | Pending |
+| UI-04 | Phase 6 | Pending |
+| UI-05 | Phase 1 | Pending |
+| UI-06 | Phase 6 | Pending |
+| TECH-01 | Phase 2 | Pending |
+| TECH-02 | Phase 2 | Pending |
+| TECH-03 | Phase 3 | Pending |
+| TECH-04 | Phase 1 | Pending |
+| TECH-05 | Phase 1 | Pending |
+| TECH-06 | Phase 6 | Pending |
+| FIX-01 | Phase 1 | Pending |
+| FIX-02 | Phase 1 | Pending |
+| FIX-03 | Phase 1 | Pending |
+| FIX-04 | Phase 1 | Pending |
 
 **Coverage:**
-- v1 requirements: 52 total
+- v1 requirements: 58 total
 - Already existing: 10
-- To build: 42
-- Mapped to phases: 0 (pending roadmap creation)
+- To build: 48
+- Mapped to phases: 48/48 (100%)
+
+**Phase Distribution:**
+| Phase | Requirements |
+|-------|--------------|
+| Phase 1 | 13 (AUTH-02, AUTH-03, AUTH-04, LEGAL-01-04, TECH-04, TECH-05, UI-05, FIX-01-04) |
+| Phase 2 | 3 (PAY-06, TECH-01, TECH-02) |
+| Phase 3 | 9 (PAY-01-05, ONBD-01-03, TECH-03) |
+| Phase 4 | 3 (PREM-01-03) |
+| Phase 5 | 11 (RET-01-06, GROW-01-05) |
+| Phase 6 | 9 (UI-01-04, UI-06, DICT-03, DREAM-06, TECH-06) |
 
 ---
 *Requirements defined: 2026-01-22*
-*Last updated: 2026-01-22 after initial definition*
+*Last updated: 2026-01-23 - Phase mappings added*

@@ -1,0 +1,147 @@
+# Roadmap: Islamic Dream Interpretation Premium Launch
+
+## Overview
+
+Transform the existing functional Islamic dream interpretation platform into a premium, App Store-ready product. This journey fixes broken features first (authentication, legal pages), then builds payment infrastructure (RevenueCat + Stripe), implements user-facing payment flows with onboarding, adds premium scholar review features, creates engagement and growth mechanics, and finishes with Calm/Headspace-quality UI polish before launch.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3, 4, 5, 6): Planned milestone work
+- Decimal phases (e.g., 2.1, 2.2): Urgent insertions if needed (marked INSERTED)
+
+- [ ] **Phase 1: Foundation & Stability** - Fix broken auth, add legal pages, establish technical foundation
+- [ ] **Phase 2: Payment Infrastructure** - RevenueCat setup, database tables, webhook handlers
+- [ ] **Phase 3: Payment Flows & Onboarding** - Web + mobile payments, free trial onboarding
+- [ ] **Phase 4: Scholar Review** - Premium add-on with scholar verification
+- [ ] **Phase 5: Engagement & Growth** - Streaks, patterns, referrals, sharing
+- [ ] **Phase 6: Premium Polish & Launch** - Calm/Headspace quality UI, mobile builds
+
+## Phase Details
+
+### Phase 1: Foundation & Stability
+**Goal**: Fix all broken features and establish a stable, professional foundation before building new capabilities
+**Depends on**: Nothing (first phase)
+**Requirements**: AUTH-02, AUTH-03, AUTH-04, LEGAL-01, LEGAL-02, LEGAL-03, LEGAL-04, TECH-04, TECH-05, FIX-01, FIX-02, FIX-03, FIX-04
+**Success Criteria** (what must be TRUE):
+  1. User can sign in with Google OAuth and maintain session
+  2. User can reset forgotten password via email link
+  3. User can access Terms of Service, Privacy Policy, About, and Contact pages from footer
+  4. Errors display user-friendly messages with retry options (not just console logs)
+  5. TypeScript strict mode enabled with no `any` types in modified code
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: Authentication fixes (Google OAuth, password reset, email verification)
+- [ ] 01-02: Legal and professional pages (Terms, Privacy, About, Contact)
+- [ ] 01-03: Technical foundation (error handling, TypeScript, monitoring)
+
+### Phase 2: Payment Infrastructure
+**Goal**: Establish the backend infrastructure that all payment flows depend on
+**Depends on**: Phase 1
+**Requirements**: PAY-06, TECH-01, TECH-02
+**Success Criteria** (what must be TRUE):
+  1. RevenueCat webhook receives and processes subscription events
+  2. User entitlements table correctly reflects subscription status
+  3. Test coverage exists for authentication and payment webhook flows
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: RevenueCat setup and webhook handlers
+- [ ] 02-02: Entitlements database and testing
+
+### Phase 3: Payment Flows & Onboarding
+**Goal**: Users can purchase interpretations on web and mobile, with a compelling onboarding experience
+**Depends on**: Phase 2
+**Requirements**: PAY-01, PAY-02, PAY-03, PAY-04, PAY-05, ONBD-01, ONBD-02, ONBD-03, TECH-03
+**Success Criteria** (what must be TRUE):
+  1. User can purchase single interpretation via Stripe on web
+  2. User can purchase single interpretation via StoreKit on iOS
+  3. User can purchase single interpretation via Google Play Billing on Android
+  4. New user sees welcome flow and selects school of thought
+  5. New user receives one free interpretation before seeing paywall
+  6. User can view purchase history and receipts
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: Web payment flow (Stripe via RevenueCat Web Billing)
+- [ ] 03-02: Mobile payment flows (StoreKit iOS, Google Play Android)
+- [ ] 03-03: Onboarding flow with free interpretation
+
+### Phase 4: Scholar Review
+**Goal**: Premium users can request and receive verified scholar reviews of their interpretations
+**Depends on**: Phase 3
+**Requirements**: PREM-01, PREM-02, PREM-03
+**Success Criteria** (what must be TRUE):
+  1. User can purchase scholar review as add-on during or after interpretation
+  2. Scholar-reviewed interpretations display verified badge
+  3. User receives notification when scholar review is complete
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: Scholar review purchase flow and request system
+- [ ] 04-02: Scholar notification and completion flow
+
+### Phase 5: Engagement & Growth
+**Goal**: Users stay engaged through streaks and patterns, and help grow the platform through referrals
+**Depends on**: Phase 3 (needs credits for referral rewards)
+**Requirements**: RET-01, RET-02, RET-03, RET-04, RET-05, RET-06, GROW-01, GROW-02, GROW-03, GROW-04, GROW-05
+**Success Criteria** (what must be TRUE):
+  1. User sees current dream streak and can protect streak from breaking
+  2. User sees pattern insights showing recurring themes and symbols
+  3. User can enable daily reminder notifications
+  4. User can search and filter their dream history
+  5. User can generate referral code and share invite link
+  6. Both referrer and referred user receive free interpretation credit
+  7. User can share interpretation summary to social media
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: Dream streaks and streak protection
+- [ ] 05-02: Pattern insights and progress visualization
+- [ ] 05-03: Notifications and dream history improvements
+- [ ] 05-04: Referral system with double-sided rewards
+- [ ] 05-05: Social sharing
+
+### Phase 6: Premium Polish & Launch
+**Goal**: Achieve Calm/Headspace quality bar and prepare for App Store submission
+**Depends on**: Phase 5
+**Requirements**: UI-01, UI-02, UI-03, UI-04, UI-05, UI-06, DICT-03, DREAM-06, TECH-06
+**Success Criteria** (what must be TRUE):
+  1. Visual design meets premium wellness app quality bar (Calm/Headspace tier)
+  2. Smooth animations throughout using Lottie/Reanimated
+  3. Dark mode fully functional
+  4. Loading states use skeleton loaders consistently
+  5. RTL support works correctly for Arabic/Urdu
+  6. User can view interpretation sources with citation details
+  7. Symbol details show interpretations from multiple schools
+  8. Mobile app builds successfully via EAS Build (not Expo Go)
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: Visual design overhaul (design system, spacing, typography)
+- [ ] 06-02: Animations and loading states
+- [ ] 06-03: Dark mode and RTL polish
+- [ ] 06-04: Dictionary and sources improvements
+- [ ] 06-05: EAS Build and App Store preparation
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation & Stability | 0/3 | Not started | - |
+| 2. Payment Infrastructure | 0/2 | Not started | - |
+| 3. Payment Flows & Onboarding | 0/3 | Not started | - |
+| 4. Scholar Review | 0/2 | Not started | - |
+| 5. Engagement & Growth | 0/5 | Not started | - |
+| 6. Premium Polish & Launch | 0/5 | Not started | - |
+
+**Total Plans:** 20
+**Requirements Coverage:** 48/48 new requirements mapped (100%)
+
+---
+*Roadmap created: 2026-01-23*
+*Last updated: 2026-01-23*
