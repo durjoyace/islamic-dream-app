@@ -11,7 +11,7 @@ Transform the existing functional Islamic dream interpretation platform into a p
 - Decimal phases (e.g., 2.1, 2.2): Urgent insertions if needed (marked INSERTED)
 
 - [x] **Phase 1: Foundation & Stability** - Fix broken auth, add legal pages, establish technical foundation
-- [ ] **Phase 2: Payment Infrastructure** - RevenueCat setup, database tables, webhook handlers
+- [x] **Phase 2: Payment Infrastructure** - RevenueCat setup, database tables, webhook handlers
 - [ ] **Phase 3: Payment Flows & Onboarding** - Web + mobile payments, free trial onboarding
 - [ ] **Phase 4: Scholar Review** - Premium add-on with scholar verification
 - [ ] **Phase 5: Engagement & Growth** - Streaks, patterns, referrals, sharing
@@ -47,8 +47,8 @@ Plans:
 **Plans**: 2 plans (Wave 1: 02-01 | Wave 2: 02-02)
 
 Plans:
-- [ ] 02-01-PLAN.md - Database schema and webhook handler (entitlements table, RevenueCat webhook, useEntitlements hook)
-- [ ] 02-02-PLAN.md - Test coverage (Vitest setup, auth tests, entitlements tests, webhook tests)
+- [x] 02-01-PLAN.md - Database schema and webhook handler (entitlements table, RevenueCat webhook, useEntitlements hook)
+- [x] 02-02-PLAN.md - Test coverage (Vitest setup, auth tests, entitlements tests, webhook tests)
 
 ### Phase 3: Payment Flows & Onboarding
 **Goal**: Users can purchase interpretations on web and mobile, with a compelling onboarding experience
@@ -133,16 +133,16 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Stability | 3/3 | **Complete** | 2026-01-23 |
-| 2. Payment Infrastructure | 0/2 | Not started | - |
+| 2. Payment Infrastructure | 2/2 | **Complete** | 2026-01-23 |
 | 3. Payment Flows & Onboarding | 0/3 | Not started | - |
 | 4. Scholar Review | 0/2 | Not started | - |
 | 5. Engagement & Growth | 0/5 | Not started | - |
 | 6. Premium Polish & Launch | 0/5 | Not started | - |
 
 **Total Plans:** 20
-**Plans Complete:** 3/20 (15%)
+**Plans Complete:** 5/20 (25%)
 **Requirements Coverage:** 48/48 new requirements mapped (100%)
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-23 - Phase 2 planned*
+*Last updated: 2026-01-23 - Phase 2 complete*

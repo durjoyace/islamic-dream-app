@@ -25,7 +25,7 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 - [ ] **PAY-03**: User can purchase single interpretation via Google Play Billing (Android)
 - [ ] **PAY-04**: Payment confirmation shown before purchase
 - [ ] **PAY-05**: Purchase receipt/history available to user
-- [ ] **PAY-06**: RevenueCat tracks entitlements across platforms
+- [x] **PAY-06**: RevenueCat tracks entitlements across platforms
 
 ### Dream Submission & Interpretation
 
@@ -84,8 +84,8 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 
 ### Technical Foundation
 
-- [ ] **TECH-01**: Test coverage for authentication flows
-- [ ] **TECH-02**: Test coverage for payment flows
+- [x] **TECH-01**: Test coverage for authentication flows
+- [x] **TECH-02**: Test coverage for payment flows
 - [ ] **TECH-03**: Test coverage for dream submission flow
 - [ ] **TECH-04**: Error logging and monitoring in place
 - [ ] **TECH-05**: TypeScript strict mode, no `any` types in new code
@@ -153,7 +153,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PAY-03 | Phase 3 | Pending |
 | PAY-04 | Phase 3 | Pending |
 | PAY-05 | Phase 3 | Pending |
-| PAY-06 | Phase 2 | Pending |
+| PAY-06 | Phase 2 | Complete |
 | DREAM-01 | - | Existing |
 | DREAM-02 | - | Existing |
 | DREAM-03 | - | Existing |
@@ -188,8 +188,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-04 | Phase 6 | Pending |
 | UI-05 | Phase 1 | Pending |
 | UI-06 | Phase 6 | Pending |
-| TECH-01 | Phase 2 | Pending |
-| TECH-02 | Phase 2 | Pending |
+| TECH-01 | Phase 2 | Complete |
+| TECH-02 | Phase 2 | Complete |
 | TECH-03 | Phase 3 | Pending |
 | TECH-04 | Phase 1 | Pending |
 | TECH-05 | Phase 1 | Pending |
