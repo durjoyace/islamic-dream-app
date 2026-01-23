@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 
 ## Current Position
 
-Phase: 2 of 6 (Payment Infrastructure) - COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase complete
-Last activity: 2026-01-23 - Completed Phase 2 (Payment Infrastructure)
+Phase: 3 of 6 (Payment Flows & Onboarding)
+Plan: 1 of 5 in current phase
+Status: In progress
+Last activity: 2026-01-23 - Completed 03-01-PLAN.md (Stripe webhook & purchases table)
 
-Progress: [█████░░░░░] 25% (5 of ~20 plans)
+Progress: [██████░░░░] 30% (6 of ~20 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 7 min
-- Total execution time: 0.58 hours
+- Total plans completed: 6
+- Average duration: 6.2 min
+- Total execution time: 0.62 hours
 
 **By Phase:**
 
@@ -29,9 +29,10 @@ Progress: [█████░░░░░] 25% (5 of ~20 plans)
 |-------|-------|-------|----------|
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
+| 3 | 1 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 9 min, 9 min, 12 min, 2 min, 3 min
+- Last 5 plans: 9 min, 12 min, 2 min, 3 min, 2 min
 - Trend: Fast execution
 
 *Updated after each plan completion*
@@ -57,6 +58,8 @@ Recent decisions affecting current work:
 | 2026-01-23 | Demo mode provides 1 free interpretation credit | Enables development + free tier concept | 02-01 |
 | 2026-01-23 | happy-dom over jsdom for test environment | Lighter weight, faster test execution | 02-02 |
 | 2026-01-23 | Deno tests skip gracefully when Supabase not running | CI compatibility without full stack | 02-02 |
+| 2026-01-23 | Stripe idempotency via session lookup | Check purchases table for stripe_session_id rather than UNIQUE constraint | 03-01 |
+| 2026-01-23 | Return 200 on missing user_id | Prevents Stripe retries when checkout session lacks user metadata | 03-01 |
 
 ### Pending Todos
 
@@ -71,9 +74,10 @@ None yet.
 - **User setup required:** Google OAuth needs Google Cloud Console configuration
 - **User setup required:** Sentry needs project creation and DSN configuration
 - **User setup required:** RevenueCat needs project creation and webhook configuration
+- **User setup required:** Stripe needs API keys, product creation, and webhook endpoint configuration
 
 ## Session Continuity
 
-Last session: 2026-01-23 19:15 UTC
-Stopped at: Completed Phase 2 - Payment Infrastructure
-Resume file: None - ready for Phase 3
+Last session: 2026-01-23 19:36 UTC
+Stopped at: Completed 03-01-PLAN.md (Stripe webhook & purchases table)
+Resume file: None - continue with 03-02-PLAN.md
