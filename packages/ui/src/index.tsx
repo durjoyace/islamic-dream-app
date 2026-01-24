@@ -21,6 +21,10 @@ export { SchoolSelector } from "./composed/SchoolSelector";
 export { SymbolCard } from "./composed/SymbolCard";
 export { InterpretationCard } from "./composed/InterpretationCard";
 export { FidelityBadge } from "./composed/FidelityBadge";
+export {
+  ScholarVerifiedBadge,
+  ScholarVerifiedBadgeWithTooltip,
+} from "./composed/ScholarVerifiedBadge";
 export { DreamForm } from "./composed/DreamForm";
 export { ErrorBoundary, withErrorBoundary } from "./composed/ErrorBoundary";
 export { ToastProvider, useToast } from "./composed/Toast";

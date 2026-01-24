@@ -13,6 +13,7 @@ import {
   Spinner,
   Button,
   FidelityBadge,
+  ScholarVerifiedBadge,
 } from "@islamic-dream/ui";
 import { useLanguage } from "@islamic-dream/i18n";
 import type { FidelityLevel, ReviewStatus, Citation } from "@islamic-dream/types";
@@ -163,13 +164,21 @@ export default function DreamDetailPage() {
       <Card padding="lg" className="mb-6">
         <div className="flex items-start justify-between gap-4 mb-4">
           <h2 className="text-xl font-semibold text-gray-900">Interpretation</h2>
-          {dream.fidelity_level && (
-            <FidelityBadge
-              fidelity={dream.fidelity_level as FidelityLevel}
-              score={dream.fidelity_score || undefined}
-              showScore
-            />
-          )}
+          <div className="flex items-center gap-2">
+            {(dream.review_status === "approved" || dream.review_status === "revised") && (
+              <ScholarVerifiedBadge
+                status={dream.review_status as "approved" | "revised"}
+                scholarName={dream.reviews?.[0]?.scholar?.display_name}
+              />
+            )}
+            {dream.fidelity_level && (
+              <FidelityBadge
+                fidelity={dream.fidelity_level as FidelityLevel}
+                score={dream.fidelity_score || undefined}
+                showScore
+              />
+            )}
+          </div>
         </div>
 
         {dream.ai_interpretation ? (
