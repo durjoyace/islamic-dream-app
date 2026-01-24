@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Structured, scholarly-grounded dream interpretation that respects Islamic traditions and tracks spiritual growth over time.
-**Current focus:** Phase 3 - Payment Flows & Onboarding (COMPLETE)
+**Current focus:** Phase 4 - Scholar Review System (In Progress)
 
 ## Current Position
 
-Phase: 3 of 6 (Payment Flows & Onboarding)
-Plan: 6 of 6 in current phase (ALL COMPLETE)
-Status: Phase complete - ready for Phase 4
-Last activity: 2026-01-23 - Completed 03-06-PLAN.md (Gap Closure)
+Phase: 4 of 6 (Scholar Review)
+Plan: 1 of 4 in current phase
+Status: In progress
+Last activity: 2026-01-24 - Completed 04-01-PLAN.md (Scholar Review Purchase Flow)
 
-Progress: [█████████░] 48% (11 of 23 plans)
+Progress: [██████████░] 52% (12 of 23 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 7.5 min
-- Total execution time: 1.4 hours
+- Total plans completed: 12
+- Average duration: 7.4 min
+- Total execution time: 1.5 hours
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: [█████████░] 48% (11 of 23 plans)
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
 | 3 | 6 | 52 min | 8.7 min |
+| 4 | 1 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 8 min, 29 min, 6 min, 4 min
+- Last 5 plans: 8 min, 29 min, 6 min, 4 min, 6 min
 - Trend: Steady execution
 
 *Updated after each plan completion*
@@ -70,6 +71,8 @@ Recent decisions affecting current work:
 | 2026-01-23 | Lazy Stripe client initialization | Handle missing env vars at build time | 03-02 |
 | 2026-01-23 | Credit check redirect pattern | useCanInterpret in useEffect with router.push | 03-06 |
 | 2026-01-23 | Mobile redirect tab component | Simpler than href option, works reliably | 03-06 |
+| 2026-01-24 | Auto-consume scholar credit when dream_id in metadata | One-click purchase-and-request flow | 04-01 |
+| 2026-01-24 | Webhook continues on consumption error | Idempotent - credit granted, user can retry manually | 04-01 |
 
 ### Pending Todos
 
@@ -88,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-23 22:31 UTC
-Stopped at: Completed 03-06-PLAN.md (Gap Closure) - Phase 3 COMPLETE
-Resume file: None - ready for Phase 4
+Last session: 2026-01-24 15:14 UTC
+Stopped at: Completed 04-01-PLAN.md (Scholar Review Purchase Flow)
+Resume file: None - ready for 04-02
