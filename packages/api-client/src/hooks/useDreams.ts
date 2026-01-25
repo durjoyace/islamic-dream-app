@@ -240,20 +240,30 @@ export function useRequestScholarReview() {
         return { success: true };
       }
 
-      const { error } = await supabase
-        .from("dream_submissions")
-        .update({
-          review_requested: true,
-          review_status: "pending",
-        })
-        .eq("id", dreamId);
+      // Use the atomic consume_scholar_review_credit RPC
+      // This consumes one credit AND marks the dream for review in a single transaction
+      const { data: consumed, error } = await supabase.rpc(
+        "consume_scholar_review_credit",
+        {
+          p_user_auth_id: (await supabase.auth.getUser()).data.user?.id,
+          p_dream_id: dreamId,
+        }
+      );
 
-      if (error) throw error;
+      if (error) {
+        throw new Error("Failed to request scholar review: " + error.message);
+      }
+
+      if (!consumed) {
+        throw new Error("No scholar review credits available. Please purchase a credit first.");
+      }
+
       return { success: true };
     },
     onSuccess: (_, dreamId) => {
       queryClient.invalidateQueries({ queryKey: ["dream", dreamId] });
       queryClient.invalidateQueries({ queryKey: ["dreams", "history"] });
+      queryClient.invalidateQueries({ queryKey: ["entitlements"] });
     },
   });
 }
