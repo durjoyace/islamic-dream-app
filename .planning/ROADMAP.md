@@ -98,14 +98,14 @@ Plans:
   5. User can generate referral code and share invite link
   6. Both referrer and referred user receive free interpretation credit
   7. User can share interpretation summary to social media
-**Plans**: TBD
+**Plans**: 5 plans (Wave 1: 05-01, 05-03, 05-04 parallel | Wave 2: 05-02, 05-05)
 
 Plans:
-- [ ] 05-01: Dream streaks and streak protection
-- [ ] 05-02: Pattern insights and progress visualization
-- [ ] 05-03: Notifications and dream history improvements
-- [ ] 05-04: Referral system with double-sided rewards
-- [ ] 05-05: Social sharing
+- [ ] 05-01-PLAN.md - Dream streaks and streak protection (RET-01, RET-02)
+- [ ] 05-02-PLAN.md - Pattern insights and progress visualization (RET-03, RET-05)
+- [ ] 05-03-PLAN.md - Notifications and dream history search/filter (RET-04, RET-06)
+- [ ] 05-04-PLAN.md - Referral system with double-sided rewards (GROW-01, GROW-02, GROW-03, GROW-05)
+- [ ] 05-05-PLAN.md - Social sharing (GROW-04)
 
 ### Phase 6: Premium Polish & Launch
 **Goal**: Achieve Calm/Headspace quality bar and prepare for App Store submission
@@ -140,7 +140,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Payment Infrastructure | 2/2 | **Complete** | 2026-01-23 |
 | 3. Payment Flows & Onboarding | 6/6 | **Complete** | 2026-01-23 |
 | 4. Scholar Review | 3/3 | **Complete** | 2026-01-25 |
-| 5. Engagement & Growth | 0/5 | Not started | - |
+| 5. Engagement & Growth | 0/5 | Planned | - |
 | 6. Premium Polish & Launch | 0/5 | Not started | - |
 
 **Total Plans:** 24
@@ -149,4 +149,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 ---
 *Roadmap created: 2026-01-23*
-*Last updated: 2026-01-25 - Phase 4 complete (all 3 plans executed)*
+*Last updated: 2026-01-25 - Phase 5 planned (5 plans in 2 waves)*
