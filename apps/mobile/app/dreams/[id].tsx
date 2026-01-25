@@ -5,15 +5,56 @@ import {
   StyleSheet,
   ActivityIndicator,
   TouchableOpacity,
+  Alert,
 } from "react-native";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
+import { useRef, useState } from "react";
+import { captureRef } from "react-native-view-shot";
+import * as Sharing from "expo-sharing";
 import { useDreamById } from "@islamic-dream/api-client";
 import type { FidelityLevel, Citation } from "@islamic-dream/types";
+import { ShareCard } from "../../src/components/ShareCard";
 
 export default function DreamDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { data: dream, isLoading, error } = useDreamById(id);
+  const shareCardRef = useRef<View>(null);
+  const [isSharing, setIsSharing] = useState(false);
+
+  const handleShare = async () => {
+    if (!dream?.ai_interpretation || !shareCardRef.current) return;
+
+    try {
+      setIsSharing(true);
+
+      // Capture the share card as an image
+      const uri = await captureRef(shareCardRef, {
+        format: "png",
+        quality: 1,
+      });
+
+      // Check if sharing is available
+      if (!(await Sharing.isAvailableAsync())) {
+        Alert.alert(
+          "Sharing not available",
+          "Sharing is not available on this device"
+        );
+        return;
+      }
+
+      // Share the image
+      await Sharing.shareAsync(uri, {
+        mimeType: "image/png",
+        dialogTitle: "Share Dream Interpretation",
+      });
+    } catch (error) {
+      console.error("Share failed:", error);
+      Alert.alert("Share Failed", "Unable to share. Please try again.");
+    } finally {
+      setIsSharing(false);
+    }
+  };
 
   const getFidelityColor = (level?: FidelityLevel) => {
     const colors = {
@@ -168,6 +209,17 @@ export default function DreamDetailScreen() {
                 ))}
               </View>
             )}
+
+            {/* Share Button */}
+            <TouchableOpacity
+              onPress={handleShare}
+              disabled={isSharing}
+              style={[styles.shareButton, isSharing && styles.shareButtonDisabled]}
+            >
+              <Text style={styles.shareButtonText}>
+                {isSharing ? "Sharing..." : "Share Interpretation"}
+              </Text>
+            </TouchableOpacity>
           </View>
         )}
 
@@ -203,6 +255,19 @@ export default function DreamDetailScreen() {
         )}
 
         <View style={styles.bottomPadding} />
+
+        {/* Hidden share card for capture - positioned off-screen */}
+        {dream.ai_interpretation && (
+          <View style={styles.shareCardContainer}>
+            <ShareCard
+              ref={shareCardRef}
+              dreamExcerpt={dream.dream_text}
+              interpretation={dream.ai_interpretation}
+              fidelityLevel={dream.fidelity_level || undefined}
+              date={new Date(dream.created_at).toLocaleDateString()}
+            />
+          </View>
+        )}
       </ScrollView>
     </>
   );
@@ -393,5 +458,26 @@ const styles = StyleSheet.create({
   },
   bottomPadding: {
     height: 24,
+  },
+  shareButton: {
+    marginTop: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    backgroundColor: "#dcfce7",
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  shareButtonDisabled: {
+    opacity: 0.6,
+  },
+  shareButtonText: {
+    color: "#166534",
+    fontWeight: "600",
+    fontSize: 14,
+  },
+  shareCardContainer: {
+    position: "absolute",
+    left: -1000,
+    top: 0,
   },
 });
