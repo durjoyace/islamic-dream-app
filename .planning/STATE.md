@@ -10,17 +10,17 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 4 of 6 (Scholar Review)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-01-24 - Completed 04-02-PLAN.md (Notification System and Scholar Badge)
+Last activity: 2026-01-25 - Completed 04-03-PLAN.md (Wire Purchase Flow to Dream Detail UI)
 
-Progress: [███████████░] 57% (13 of 23 plans)
+Progress: [████████████░] 61% (14 of 23 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
-- Average duration: 7.2 min
+- Total plans completed: 14
+- Average duration: 6.9 min
 - Total execution time: 1.6 hours
 
 **By Phase:**
@@ -30,10 +30,10 @@ Progress: [███████████░] 57% (13 of 23 plans)
 | 1 | 3 | 30 min | 10 min |
 | 2 | 2 | 5 min | 2.5 min |
 | 3 | 6 | 52 min | 8.7 min |
-| 4 | 2 | 12 min | 6 min |
+| 4 | 3 | 14 min | 4.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 29 min, 6 min, 4 min, 6 min, 6 min
+- Last 5 plans: 6 min, 4 min, 6 min, 6 min, 2 min
 - Trend: Steady execution
 
 *Updated after each plan completion*
@@ -76,6 +76,7 @@ Recent decisions affecting current work:
 | 2026-01-24 | Database trigger for notification on review completion | Automatic notification without app logic | 04-02 |
 | 2026-01-24 | Store Supabase client ref in useEffect closure | TypeScript null check satisfaction in cleanup | 04-02 |
 | 2026-01-24 | Unicode characters for badge icons | Avoid emoji inconsistency across platforms | 04-02 |
+| 2026-01-25 | RPC over direct update for scholar review | Atomic credit consumption prevents race conditions | 04-03 |
 
 ### Pending Todos
 
@@ -94,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-24 16:15 UTC
-Stopped at: Completed 04-02-PLAN.md (Notification System and Scholar Badge)
-Resume file: None - ready for 04-03
+Last session: 2026-01-25 21:02 UTC
+Stopped at: Completed 04-03-PLAN.md (Wire Purchase Flow to Dream Detail UI)
+Resume file: None - ready for 04-04 or Phase 4 verification
