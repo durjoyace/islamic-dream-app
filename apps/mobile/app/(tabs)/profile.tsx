@@ -16,6 +16,8 @@ import {
   useSchoolsOfThought,
 } from "@islamic-dream/api-client";
 import { ReferralInvite } from "../../src/components/ReferralInvite";
+import { useTheme } from "../../src/providers/ThemeProvider";
+import { setLanguageWithRTL } from "../../src/utils/rtl";
 
 const LANGUAGES = [
   { code: "en", name: "English", nativeName: "English" },
@@ -29,6 +31,7 @@ export default function ProfileScreen() {
   const { data: profile, isLoading: profileLoading } = useUserProfile();
   const { data: schools } = useSchoolsOfThought();
   const updateProfile = useUpdateProfile();
+  const { theme, setTheme } = useTheme();
 
   const [selectedSchool, setSelectedSchool] = useState<string | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState("en");
@@ -58,6 +61,8 @@ export default function ProfileScreen() {
       await updateProfile.mutateAsync({
         preferred_language: langCode,
       });
+      // Use RTL-aware language switching
+      await setLanguageWithRTL(langCode);
     } catch (error) {
       console.error("Failed to update language:", error);
       Alert.alert("Error", "Failed to update language preference");
@@ -133,7 +138,7 @@ export default function ProfileScreen() {
             No preference (show all)
           </Text>
           {selectedSchool === null && (
-            <Text style={styles.checkmark}>✓</Text>
+            <Text style={styles.checkmark}>OK</Text>
           )}
         </TouchableOpacity>
 
@@ -160,7 +165,7 @@ export default function ProfileScreen() {
               )}
             </View>
             {selectedSchool === school.id && (
-              <Text style={styles.checkmark}>✓</Text>
+              <Text style={styles.checkmark}>OK</Text>
             )}
           </TouchableOpacity>
         ))}
@@ -194,7 +199,47 @@ export default function ProfileScreen() {
               <Text style={styles.optionSubtext}>{lang.nativeName}</Text>
             </View>
             {selectedLanguage === lang.code && (
-              <Text style={styles.checkmark}>✓</Text>
+              <Text style={styles.checkmark}>OK</Text>
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Theme Preference */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Appearance</Text>
+        <Text style={styles.sectionDescription}>
+          Choose your preferred theme
+        </Text>
+
+        {(['light', 'dark', 'system'] as const).map((themeOption) => (
+          <TouchableOpacity
+            key={themeOption}
+            style={[
+              styles.optionCard,
+              theme === themeOption && styles.optionCardSelected,
+            ]}
+            onPress={() => setTheme(themeOption)}
+          >
+            <View style={styles.optionContent}>
+              <Text
+                style={[
+                  styles.optionText,
+                  theme === themeOption && styles.optionTextSelected,
+                ]}
+              >
+                {themeOption === 'light' ? 'Light' : themeOption === 'dark' ? 'Dark' : 'System'}
+              </Text>
+              <Text style={styles.optionSubtext}>
+                {themeOption === 'light'
+                  ? 'Always use light theme'
+                  : themeOption === 'dark'
+                  ? 'Always use dark theme'
+                  : 'Match device settings'}
+              </Text>
+            </View>
+            {theme === themeOption && (
+              <Text style={styles.checkmark}>OK</Text>
             )}
           </TouchableOpacity>
         ))}
@@ -324,7 +369,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: "#166534",
     fontWeight: "bold",
-    marginLeft: 12,
+    marginStart: 12,
   },
   settingsRow: {
     flexDirection: "row",
@@ -341,7 +386,7 @@ const styles = StyleSheet.create({
   },
   settingsRowIcon: {
     fontSize: 18,
-    marginRight: 12,
+    marginEnd: 12,
     color: "#166534",
   },
   settingsRowText: {
