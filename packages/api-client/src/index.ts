@@ -10,5 +10,6 @@ export * from "./hooks/useStreaks";
 export * from "./hooks/useReferrals";
 export * from "./hooks/useReminderNotifications";
 export * from "./hooks/useDreamSearch";
+export * from "./hooks/usePatternInsights";
 export * from "./query-client";
 export * from "./error-handler";
