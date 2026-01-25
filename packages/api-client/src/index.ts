@@ -7,5 +7,6 @@ export * from "./hooks/useEntitlements";
 export * from "./hooks/usePurchases";
 export * from "./hooks/useNotifications";
 export * from "./hooks/useStreaks";
+export * from "./hooks/useReferrals";
 export * from "./query-client";
 export * from "./error-handler";
