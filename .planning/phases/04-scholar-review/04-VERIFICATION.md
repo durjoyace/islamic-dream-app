@@ -1,32 +1,23 @@
 ---
 phase: 04-scholar-review
-verified: 2026-01-24T12:00:00Z
-status: gaps_found
-score: 2/3 must-haves verified
-gaps:
-  - truth: "User can purchase scholar review as add-on during or after interpretation"
-    status: failed
-    reason: "Purchase flow infrastructure exists but is NOT wired to UI. The checkout API endpoint exists, credits are tracked, but the dream detail page's 'Request Review' button does NOT check for credits or redirect to purchase."
-    artifacts:
-      - path: "apps/web/app/(dashboard)/dreams/[id]/page.tsx"
-        issue: "Button calls useRequestScholarReview directly without checking credits or initiating purchase flow"
-      - path: "apps/web/app/api/stripe/create-scholar-review-checkout/route.ts"
-        issue: "API exists but is never called from UI"
-      - path: "packages/api-client/src/hooks/useEntitlements.ts"
-        issue: "useCanRequestScholarReview hook exists but is not imported or used anywhere in the app"
-    missing:
-      - "Dream detail page must check if user has scholar_review_credits via useCanRequestScholarReview"
-      - "If no credits: Show 'Purchase Scholar Review' button that calls create-scholar-review-checkout API"
-      - "If credits available: Show 'Request Review' button that consumes credit via consume_scholar_review_credit RPC"
-      - "Current handleRequestReview should be gated by credit check"
+verified: 2026-01-25T14:30:00Z
+status: passed
+score: 3/3 must-haves verified
+re_verification:
+  previous_status: gaps_found
+  previous_score: 2/3
+  gaps_closed:
+    - "User can purchase scholar review as add-on during or after interpretation"
+  gaps_remaining: []
+  regressions: []
 ---
 
 # Phase 4: Scholar Review Verification Report
 
 **Phase Goal:** Premium users can request and receive verified scholar reviews of their interpretations
-**Verified:** 2026-01-24T12:00:00Z
-**Status:** gaps_found
-**Re-verification:** No - initial verification
+**Verified:** 2026-01-25T14:30:00Z
+**Status:** passed
+**Re-verification:** Yes - after gap closure (04-03-PLAN.md)
 
 ## Goal Achievement
 
@@ -34,44 +25,46 @@ gaps:
 
 | # | Truth | Status | Evidence |
 |---|-------|--------|----------|
-| 1 | User can purchase scholar review as add-on during or after interpretation | FAILED | Checkout API exists but is NOT called from any UI. Button goes directly to request without payment. |
-| 2 | Scholar-reviewed interpretations display verified badge | VERIFIED | ScholarVerifiedBadge imported and rendered in dream detail page at line 169 |
-| 3 | User receives notification when scholar review is complete | VERIFIED | Database trigger notify_review_complete exists, useNotifications hook with realtime subscription exists |
+| 1 | User can purchase scholar review as add-on during or after interpretation | VERIFIED | Dream detail page (lines 87-111) has handlePurchaseScholarReview that calls /api/stripe/create-scholar-review-checkout; lines 349-356 show "Purchase Scholar Review" button when no credits |
+| 2 | Scholar-reviewed interpretations display verified badge | VERIFIED | ScholarVerifiedBadge imported (line 17) and rendered (lines 197-202) in dream detail page |
+| 3 | User receives notification when scholar review is complete | VERIFIED | Database trigger notify_review_complete exists (migration 012), useNotifications hook with realtime subscription (lines 36-51) |
 
-**Score:** 2/3 truths verified
+**Score:** 3/3 truths verified
 
 ### Required Artifacts
 
 | Artifact | Expected | Status | Details |
 |----------|----------|--------|---------|
-| `supabase/migrations/011_scholar_review_credits.sql` | Credit consumption function | EXISTS + SUBSTANTIVE | 56 lines, consume_scholar_review_credit function with FOR UPDATE locking |
+| `supabase/migrations/011_scholar_review_credits.sql` | Credit consumption function | EXISTS + SUBSTANTIVE | 52 lines, consume_scholar_review_credit function with FOR UPDATE locking |
 | `supabase/migrations/012_review_notification_trigger.sql` | Notification trigger | EXISTS + SUBSTANTIVE | 79 lines, notify_review_complete trigger on scholar_reviews |
-| `supabase/functions/stripe-webhook/index.ts` | scholar_review product handler | EXISTS + SUBSTANTIVE + WIRED | Line 119-153 handles scholar_review product type |
-| `apps/web/app/api/stripe/create-scholar-review-checkout/route.ts` | Checkout session creation | EXISTS + SUBSTANTIVE + **ORPHANED** | 79 lines, creates Stripe session, but NOT called from any UI |
-| `packages/api-client/src/hooks/useEntitlements.ts` | Scholar review credit tracking | EXISTS + SUBSTANTIVE + WIRED | scholar_review_credits tracked at line 80-87 |
-| `packages/api-client/src/hooks/useNotifications.ts` | Realtime notifications | EXISTS + SUBSTANTIVE + WIRED | 134 lines, postgres_changes subscription at line 36-51 |
-| `packages/ui/src/composed/ScholarVerifiedBadge/index.tsx` | Verified badge component | EXISTS + SUBSTANTIVE + WIRED | 92 lines, exported from index.tsx, imported in dream detail page |
-| `apps/web/app/(dashboard)/dreams/[id]/page.tsx` | Badge integration | EXISTS + SUBSTANTIVE + PARTIAL | Badge integrated (line 169), but purchase flow NOT wired |
+| `supabase/functions/stripe-webhook/index.ts` | scholar_review product handler | EXISTS + SUBSTANTIVE + WIRED | Line 141 handles consume_scholar_review_credit |
+| `apps/web/app/api/stripe/create-scholar-review-checkout/route.ts` | Checkout session creation | EXISTS + SUBSTANTIVE + WIRED | 79 lines, creates Stripe session, NOW called from dream detail page |
+| `packages/api-client/src/hooks/useEntitlements.ts` | Scholar review credit tracking | EXISTS + SUBSTANTIVE + WIRED | scholar_review_credits at line 87, useCanRequestScholarReview at line 120 |
+| `packages/api-client/src/hooks/useNotifications.ts` | Realtime notifications | EXISTS + SUBSTANTIVE + WIRED | 134 lines, postgres_changes subscription at lines 36-51 |
+| `packages/ui/src/composed/ScholarVerifiedBadge/index.tsx` | Verified badge component | EXISTS + SUBSTANTIVE + WIRED | 92 lines, exported and imported in dream detail page |
+| `apps/web/app/(dashboard)/dreams/[id]/page.tsx` | Badge + purchase flow integration | EXISTS + SUBSTANTIVE + WIRED | Badge (line 198), useCanRequestScholarReview (line 69), purchase flow (lines 87-111), conditional buttons (lines 341-357) |
+| `packages/api-client/src/hooks/useDreams.ts` | Credit consumption in mutation | EXISTS + SUBSTANTIVE + WIRED | useRequestScholarReview (lines 229-269) calls consume_scholar_review_credit RPC |
 
 ### Key Link Verification
 
 | From | To | Via | Status | Details |
 |------|-----|-----|--------|---------|
 | create-scholar-review-checkout/route.ts | Stripe checkout | stripe.checkout.sessions.create | WIRED | Line 51-68, creates session with product_type: scholar_review |
-| stripe-webhook/index.ts | user_entitlements | INSERT scholar_review_credit | WIRED | Line 121-131 on checkout.session.completed |
-| stripe-webhook/index.ts | consume_scholar_review_credit RPC | supabase.rpc call | WIRED | Line 140-152, auto-consumes if dream_id in metadata |
+| stripe-webhook/index.ts | user_entitlements | INSERT scholar_review_credit | WIRED | Webhook grants credit on checkout.session.completed |
+| stripe-webhook/index.ts | consume_scholar_review_credit RPC | supabase.rpc call | WIRED | Line 141, auto-consumes if dream_id in metadata |
 | notify_review_complete trigger | notifications table | INSERT trigger | WIRED | Migration 012 lines 47-59 |
 | useNotifications hook | Supabase Realtime | postgres_changes subscription | WIRED | Lines 36-51, subscribes to notifications INSERT |
-| dream detail page | ScholarVerifiedBadge | import and render | WIRED | Lines 16, 168-172 |
-| dream detail page | create-scholar-review-checkout API | fetch call | **NOT WIRED** | No fetch/redirect to checkout API exists |
-| dream detail page | useCanRequestScholarReview hook | import and use | **NOT WIRED** | Hook not imported or used |
+| dream detail page | ScholarVerifiedBadge | import and render | WIRED | Lines 17, 197-202 |
+| dream detail page | create-scholar-review-checkout API | fetch call | WIRED (GAP CLOSED) | Line 91 fetches /api/stripe/create-scholar-review-checkout |
+| dream detail page | useCanRequestScholarReview hook | import and use | WIRED (GAP CLOSED) | Lines 9, 69 import and call hook |
+| useRequestScholarReview | consume_scholar_review_credit RPC | supabase.rpc | WIRED (GAP CLOSED) | Lines 245-251 call atomic RPC |
 
 ### Requirements Coverage
 
-| Requirement | Status | Blocking Issue |
-|-------------|--------|----------------|
-| PREM-01: Scholar review available as paid add-on | BLOCKED | Purchase flow not wired to UI |
-| PREM-02: Scholar-reviewed interpretations show verified badge | SATISFIED | ScholarVerifiedBadge displays for approved/revised |
+| Requirement | Status | Notes |
+|-------------|--------|-------|
+| PREM-01: Scholar review available as paid add-on | SATISFIED | Purchase flow wired to dream detail page UI |
+| PREM-02: Scholar-reviewed interpretations show verified badge | SATISFIED | ScholarVerifiedBadge displays for approved/revised status |
 | PREM-03: User notified when scholar review complete | SATISFIED | Database trigger + realtime hook + notification query |
 
 ### Anti-Patterns Found
@@ -92,33 +85,58 @@ gaps:
 **Expected:** Notification appears in real-time without page refresh
 **Why human:** Requires database manipulation and observing realtime behavior
 
-### Gaps Summary
+#### 3. Purchase Flow End-to-End
+**Test:** Click "Purchase Scholar Review" button, complete Stripe checkout, verify credit granted
+**Expected:** After successful payment, user is redirected back and can now "Request Review"
+**Why human:** Requires Stripe test mode interaction and full redirect flow
 
-**Critical Gap: Purchase Flow Not Wired**
+### Gap Closure Summary
 
-The backend infrastructure for scholar review purchases is complete:
-- Checkout API endpoint creates Stripe sessions with correct metadata
-- Webhook grants scholar_review_credit entitlement on purchase
-- Webhook auto-consumes credit if dream_id provided in metadata
-- useCanRequestScholarReview hook checks credit availability
-- consume_scholar_review_credit RPC atomically consumes credit
+**Previous Gap (CLOSED):** Purchase Flow Not Wired to UI
 
-However, the frontend does NOT use this infrastructure:
-- The "Request Review" button on the dream detail page directly calls `useRequestScholarReview`
-- This mutation simply sets `review_requested = true` on the dream
-- It does NOT:
-  - Check if user has scholar_review_credits
-  - Redirect to Stripe checkout if no credits
-  - Consume a credit before requesting
+The gap identified in initial verification has been fully closed by 04-03-PLAN.md:
 
-**To close this gap, the dream detail page needs:**
-1. Import and use `useCanRequestScholarReview` hook
-2. Show "Purchase Scholar Review" button that redirects to `/api/stripe/create-scholar-review-checkout`
-3. OR show "Request Review" button if credits > 0, which consumes credit via RPC then sets review_requested
+1. **useCanRequestScholarReview hook now imported and used** (line 9, 69)
+   - Hook checks `scholar_review_credits` from entitlements
+   - Returns `canRequest` boolean and `creditsRemaining` count
 
-The notification and badge features are fully wired and should work once scholars complete reviews.
+2. **Purchase button now calls checkout API** (lines 87-111)
+   - `handlePurchaseScholarReview` function fetches `/api/stripe/create-scholar-review-checkout`
+   - Passes `dreamId` in request body for auto-consumption after purchase
+   - Redirects to Stripe checkout on success
+
+3. **Request button now consumes credit atomically** (lines 245-251 in useDreams.ts)
+   - `useRequestScholarReview` mutation calls `consume_scholar_review_credit` RPC
+   - RPC atomically consumes credit AND marks dream for review
+   - Returns error if no credits available
+   - Invalidates entitlements cache on success
+
+4. **Conditional UI based on credit availability** (lines 339-357)
+   - Shows "Purchase Scholar Review" when `canRequest` is false
+   - Shows "Request Review (N credits)" when `canRequest` is true
+   - Loading state while checking credits
+
+**Verification of Gap Closure:**
+- Grep confirmed `useCanRequestScholarReview` imported at line 9, used at line 69
+- Grep confirmed `create-scholar-review-checkout` called at line 91
+- Grep confirmed `consume_scholar_review_credit` called at lines 245-246 in useDreams.ts
+- All key links that were NOT_WIRED are now WIRED
+
+### Regression Check
+
+Previously passing items (Truth 2 and Truth 3) checked for regression:
+
+| Item | Previous | Current | Regression |
+|------|----------|---------|------------|
+| ScholarVerifiedBadge import | Line 17 | Line 17 | None |
+| ScholarVerifiedBadge render | Line 169 | Line 198 | Line shift only (file grew), still renders correctly |
+| notify_review_complete trigger | Exists | Exists | None |
+| useNotifications realtime | Lines 36-51 | Lines 36-51 | None |
+
+No regressions detected.
 
 ---
 
-*Verified: 2026-01-24T12:00:00Z*
+*Verified: 2026-01-25T14:30:00Z*
 *Verifier: Claude (gsd-verifier)*
+*Re-verification: Gap closure plan 04-03 successfully closed PREM-01 gap*

@@ -38,9 +38,9 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 
 ### Premium Features
 
-- [ ] **PREM-01**: Scholar review available as paid add-on
-- [ ] **PREM-02**: Scholar-reviewed interpretations show verified badge
-- [ ] **PREM-03**: User notified when scholar review complete
+- [x] **PREM-01**: Scholar review available as paid add-on
+- [x] **PREM-02**: Scholar-reviewed interpretations show verified badge
+- [x] **PREM-03**: User notified when scholar review complete
 
 ### Retention & Engagement
 
@@ -160,9 +160,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DREAM-04 | - | Existing |
 | DREAM-05 | - | Existing |
 | DREAM-06 | Phase 6 | Pending |
-| PREM-01 | Phase 4 | Pending |
-| PREM-02 | Phase 4 | Pending |
-| PREM-03 | Phase 4 | Pending |
+| PREM-01 | Phase 4 | Complete |
+| PREM-02 | Phase 4 | Complete |
+| PREM-03 | Phase 4 | Complete |
 | RET-01 | Phase 5 | Pending |
 | RET-02 | Phase 5 | Pending |
 | RET-03 | Phase 5 | Pending |
