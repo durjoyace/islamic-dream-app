@@ -44,20 +44,20 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 
 ### Retention & Engagement
 
-- [ ] **RET-01**: User sees dream streak (consecutive days logged)
-- [ ] **RET-02**: Streak protection available (miss a day without breaking streak)
-- [ ] **RET-03**: User sees pattern insights (recurring themes/symbols)
-- [ ] **RET-04**: User can enable daily reminder notifications
-- [ ] **RET-05**: User sees progress visualization (dream count, themes over time)
-- [ ] **RET-06**: User can search and filter dream history
+- [x] **RET-01**: User sees dream streak (consecutive days logged)
+- [x] **RET-02**: Streak protection available (miss a day without breaking streak)
+- [x] **RET-03**: User sees pattern insights (recurring themes/symbols)
+- [x] **RET-04**: User can enable daily reminder notifications
+- [x] **RET-05**: User sees progress visualization (dream count, themes over time)
+- [x] **RET-06**: User can search and filter dream history
 
 ### Growth & Referrals
 
-- [ ] **GROW-01**: User can generate referral code
-- [ ] **GROW-02**: Referred user gets free interpretation credit
-- [ ] **GROW-03**: Referrer gets free interpretation credit when referral converts
-- [ ] **GROW-04**: User can share interpretation to social media
-- [ ] **GROW-05**: User can invite friends via shareable link
+- [x] **GROW-01**: User can generate referral code
+- [x] **GROW-02**: Referred user gets free interpretation credit
+- [x] **GROW-03**: Referrer gets free interpretation credit when referral converts
+- [x] **GROW-04**: User can share interpretation to social media
+- [x] **GROW-05**: User can invite friends via shareable link
 
 ### Dictionary
 
@@ -163,17 +163,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PREM-01 | Phase 4 | Complete |
 | PREM-02 | Phase 4 | Complete |
 | PREM-03 | Phase 4 | Complete |
-| RET-01 | Phase 5 | Pending |
-| RET-02 | Phase 5 | Pending |
-| RET-03 | Phase 5 | Pending |
-| RET-04 | Phase 5 | Pending |
-| RET-05 | Phase 5 | Pending |
-| RET-06 | Phase 5 | Pending |
-| GROW-01 | Phase 5 | Pending |
-| GROW-02 | Phase 5 | Pending |
-| GROW-03 | Phase 5 | Pending |
-| GROW-04 | Phase 5 | Pending |
-| GROW-05 | Phase 5 | Pending |
+| RET-01 | Phase 5 | Complete |
+| RET-02 | Phase 5 | Complete |
+| RET-03 | Phase 5 | Complete |
+| RET-04 | Phase 5 | Complete |
+| RET-05 | Phase 5 | Complete |
+| RET-06 | Phase 5 | Complete |
+| GROW-01 | Phase 5 | Complete |
+| GROW-02 | Phase 5 | Complete |
+| GROW-03 | Phase 5 | Complete |
+| GROW-04 | Phase 5 | Complete |
+| GROW-05 | Phase 5 | Complete |
 | DICT-01 | - | Existing |
 | DICT-02 | - | Existing |
 | DICT-03 | Phase 6 | Pending |
