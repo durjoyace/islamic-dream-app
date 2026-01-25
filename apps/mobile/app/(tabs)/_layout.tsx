@@ -62,6 +62,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="insights"
+        options={{
+          title: "Insights",
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon="*" focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="credits"
         options={{
           title: "Get Credits",
