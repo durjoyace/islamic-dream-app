@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Structured, scholarly-grounded dream interpretation that respects Islamic traditions and tracks spiritual growth over time.
-**Current focus:** Phase 4 - Scholar Review (COMPLETE)
+**Current focus:** Phase 5 - Engagement & Growth (IN PROGRESS)
 
 ## Current Position
 
-Phase: 4 of 6 (Scholar Review)
-Plan: 3 of 3 in current phase (ALL COMPLETE)
-Status: Phase complete - ready for Phase 5
-Last activity: 2026-01-25 - Phase 4 verified and complete
+Phase: 5 of 6 (Engagement & Growth)
+Plan: 1 of 6 in current phase
+Status: In progress
+Last activity: 2026-01-25 - Completed 05-01-PLAN.md (Dream Streak Tracking)
 
-Progress: [███████████░░] 58% (14 of 24 plans)
+Progress: [████████████░░] 62% (15 of 24 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
-- Average duration: 6.9 min
-- Total execution time: 1.6 hours
+- Total plans completed: 15
+- Average duration: 6.7 min
+- Total execution time: 1.7 hours
 
 **By Phase:**
 
@@ -31,9 +31,10 @@ Progress: [███████████░░] 58% (14 of 24 plans)
 | 2 | 2 | 5 min | 2.5 min |
 | 3 | 6 | 52 min | 8.7 min |
 | 4 | 3 | 14 min | 4.7 min |
+| 5 | 1 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 6 min, 4 min, 6 min, 6 min, 2 min
+- Last 5 plans: 4 min, 6 min, 6 min, 2 min, 4 min
 - Trend: Steady execution
 
 *Updated after each plan completion*
@@ -77,6 +78,9 @@ Recent decisions affecting current work:
 | 2026-01-24 | Store Supabase client ref in useEffect closure | TypeScript null check satisfaction in cleanup | 04-02 |
 | 2026-01-24 | Unicode characters for badge icons | Avoid emoji inconsistency across platforms | 04-02 |
 | 2026-01-25 | RPC over direct update for scholar review | Atomic credit consumption prevents race conditions | 04-03 |
+| 2026-01-25 | Compute streaks from dream_submissions using window functions | Database is source of truth, handles timezone edge cases | 05-01 |
+| 2026-01-25 | Store user timezone in user_streak_data table | Needed for accurate date boundary calculation | 05-01 |
+| 2026-01-25 | Start each user with 1 free streak freeze | Reduces frustration, encourages engagement | 05-01 |
 
 ### Pending Todos
 
@@ -96,5 +100,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-25
-Stopped at: Phase 4 complete, all 3 plans executed and verified
-Resume file: None - ready for Phase 5
+Stopped at: Completed 05-01-PLAN.md (Dream Streak Tracking)
+Resume file: None - ready for 05-02
