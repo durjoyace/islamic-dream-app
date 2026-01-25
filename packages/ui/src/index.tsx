@@ -36,3 +36,5 @@ export {
   ErrorEmptyState,
   OfflineEmptyState,
 } from "./composed/EmptyState";
+export { StreakDisplay } from "./composed/StreakDisplay";
+export type { StreakDisplayProps } from "./composed/StreakDisplay";

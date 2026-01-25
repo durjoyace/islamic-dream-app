@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useDreamHistory, useDreamStats } from "@islamic-dream/api-client";
-import { Card, Badge, Spinner, FidelityBadge } from "@islamic-dream/ui";
+import {
+  useDreamHistory,
+  useDreamStats,
+  useStreaks,
+  useProtectStreak,
+} from "@islamic-dream/api-client";
+import { Card, Badge, Spinner, FidelityBadge, StreakDisplay } from "@islamic-dream/ui";
 import { useLanguage } from "@islamic-dream/i18n";
 import type { FidelityLevel, ReviewStatus } from "@islamic-dream/types";
 
@@ -40,6 +45,8 @@ export default function DreamHistoryPage() {
     isFetchingNextPage,
   } = useDreamHistory();
   const { data: stats } = useDreamStats();
+  const { data: streakData, isLoading: streakLoading } = useStreaks();
+  const protectStreak = useProtectStreak();
 
   const dreams = dreamsData?.pages.flatMap((page) => page.dreams) || [];
 
@@ -52,6 +59,18 @@ export default function DreamHistoryPage() {
           View your past dream interpretations
         </p>
       </div>
+
+      {/* Streak Display */}
+      <StreakDisplay
+        currentStreak={streakData?.current_streak ?? 0}
+        longestStreak={streakData?.longest_streak ?? 0}
+        freezesAvailable={streakData?.streak_freezes_available ?? 0}
+        streakAtRisk={streakData?.streak_at_risk ?? false}
+        isLoading={streakLoading}
+        isProtecting={protectStreak.isPending}
+        onProtectStreak={() => protectStreak.mutate()}
+        className="mb-8"
+      />
 
       {/* Stats */}
       {stats && (
