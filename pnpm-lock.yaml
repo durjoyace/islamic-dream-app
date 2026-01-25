@@ -38,6 +38,9 @@ importers:
       expo:
         specifier: ~50.0.0
         version: 50.0.21(@babel/core@7.28.6)(@react-native/babel-preset@0.83.1)(react-native@0.73.0)(react@18.2.0)
+      expo-clipboard:
+        specifier: ~5.0.1
+        version: 5.0.1(expo@50.0.21)
       expo-constants:
         specifier: ~15.4.0
         version: 15.4.6(expo@50.0.21)
@@ -6359,6 +6362,14 @@ packages:
     transitivePeerDependencies:
       - expo
       - supports-color
+    dev: false
+
+  /expo-clipboard@5.0.1(expo@50.0.21):
+    resolution: {integrity: sha512-JH853QJPr5W3h87If3aDTnMK+ESSIrwzU2TdfZrqZttVDY2pMIf/w37mVHHNYodXM4ATHXadtOkjKbAa0DWwUg==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      expo: 50.0.21(@babel/core@7.28.6)(@react-native/babel-preset@0.83.1)(react-native@0.73.0)(react@18.2.0)
     dev: false
 
   /expo-constants@15.4.6(expo@50.0.21):

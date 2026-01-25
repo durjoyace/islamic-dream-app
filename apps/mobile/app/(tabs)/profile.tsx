@@ -15,6 +15,7 @@ import {
   useUpdateProfile,
   useSchoolsOfThought,
 } from "@islamic-dream/api-client";
+import { ReferralInvite } from "../../src/components/ReferralInvite";
 
 const LANGUAGES = [
   { code: "en", name: "English", nativeName: "English" },
@@ -102,6 +103,11 @@ export default function ProfileScreen() {
           </Text>
           <Text style={styles.email}>{user?.email}</Text>
         </View>
+      </View>
+
+      {/* Referral Invite */}
+      <View style={styles.section}>
+        <ReferralInvite />
       </View>
 
       {/* Preferred School */}
