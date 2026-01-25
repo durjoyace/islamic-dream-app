@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 6 of 6 (Premium Polish & Launch)
-Plan: 1 of 5 in current phase (COMPLETE)
+Plan: 3 of 5 in current phase (COMPLETE)
 Status: In progress
-Last activity: 2026-01-25 - Completed 06-01-PLAN.md (NativeWind v4 + Design System)
+Last activity: 2026-01-25 - Completed 06-03-PLAN.md (Dark Mode & RTL Support)
 
-Progress: [█████████████████] 83% (20 of 24 plans)
+Progress: [██████████████████░░] 88% (21 of 24 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 20
-- Average duration: 6.2 min
-- Total execution time: 2.2 hours
+- Total plans completed: 21
+- Average duration: 6.1 min
+- Total execution time: 2.3 hours
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [█████████████████] 83% (20 of 24 pl
 | 3 | 6 | 52 min | 8.7 min |
 | 4 | 3 | 14 min | 4.7 min |
 | 5 | 5 | 34 min | 6.8 min |
-| 6 | 1 | 3 min | 3 min |
+| 6 | 2 | 7 min | 3.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 8 min, 6 min, 3 min, 13 min, 3 min
+- Last 5 plans: 6 min, 3 min, 13 min, 3 min, 4 min
 - Trend: Steady execution
 
 *Updated after each plan completion*
@@ -95,6 +95,9 @@ Recent decisions affecting current work:
 | 2026-01-25 | NativeWind v4 metro config with withNativeWind wrapper | Required for v4 CSS variable support | 06-01 |
 | 2026-01-25 | darkMode: class in tailwind config | Manual theme control vs system-only | 06-01 |
 | 2026-01-25 | Semantic color tokens for light/dark modes | Centralized theming with semantic names | 06-01 |
+| 2026-01-25 | Theme persistence via AsyncStorage | Cross-restart persistence for user preference | 06-03 |
+| 2026-01-25 | RTL requires app reload via Updates.reloadAsync | I18nManager.forceRTL only takes effect on startup | 06-03 |
+| 2026-01-25 | Three theme modes: light, dark, system | Bedtime users want dark, others prefer system match | 06-03 |
 
 ### Pending Todos
 
@@ -114,5 +117,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-25
-Stopped at: Completed 06-01-PLAN.md (NativeWind v4 + Design System)
-Resume file: None - Continue with 06-02
+Stopped at: Completed 06-03-PLAN.md (Dark Mode & RTL Support)
+Resume file: None - Continue with 06-04
