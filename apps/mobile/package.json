@@ -16,6 +16,7 @@
     "@islamic-dream/api-client": "workspace:*",
     "@islamic-dream/i18n": "workspace:*",
     "@islamic-dream/types": "workspace:*",
+    "@react-native-async-storage/async-storage": "^2.2.0",
     "@supabase/supabase-js": "^2.39.0",
     "@tanstack/react-query": "^5.17.0",
     "expo": "~50.0.0",
