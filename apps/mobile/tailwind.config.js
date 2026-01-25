@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
+  presets: [require("nativewind/preset")],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -27,6 +29,15 @@ module.exports = {
           700: "#a16207",
           800: "#854d0e",
           900: "#713f12",
+        },
+        // Premium surface colors
+        surface: {
+          light: "#ffffff",
+          dark: "#1f2937",
+        },
+        background: {
+          light: "#fafafa",
+          dark: "#111827",
         },
       },
     },
