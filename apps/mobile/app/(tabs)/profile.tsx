@@ -200,6 +200,22 @@ export default function ProfileScreen() {
         ))}
       </View>
 
+      {/* Settings */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Settings</Text>
+
+        <TouchableOpacity
+          style={styles.settingsRow}
+          onPress={() => router.push("/settings/reminders")}
+        >
+          <View style={styles.settingsRowContent}>
+            <Text style={styles.settingsRowIcon}>B</Text>
+            <Text style={styles.settingsRowText}>Daily Reminders</Text>
+          </View>
+          <Text style={styles.settingsRowArrow}>{">"}</Text>
+        </TouchableOpacity>
+      </View>
+
       {/* Account Actions */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Account</Text>
@@ -309,6 +325,32 @@ const styles = StyleSheet.create({
     color: "#166534",
     fontWeight: "bold",
     marginLeft: 12,
+  },
+  settingsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: 16,
+    backgroundColor: "#f9fafb",
+    borderRadius: 12,
+    marginBottom: 8,
+  },
+  settingsRowContent: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  settingsRowIcon: {
+    fontSize: 18,
+    marginRight: 12,
+    color: "#166534",
+  },
+  settingsRowText: {
+    fontSize: 16,
+    color: "#374151",
+  },
+  settingsRowArrow: {
+    fontSize: 18,
+    color: "#9ca3af",
   },
   actionButton: {
     padding: 16,
