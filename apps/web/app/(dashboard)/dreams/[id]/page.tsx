@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   useDreamById,
   useRequestScholarReview,
+  useCanRequestScholarReview,
 } from "@islamic-dream/api-client";
 import {
   Card,
@@ -65,8 +66,10 @@ export default function DreamDetailPage() {
 
   const { data: dream, isLoading, refetch } = useDreamById(dreamId);
   const requestReview = useRequestScholarReview();
+  const { canRequest, creditsRemaining, isLoading: creditsLoading } = useCanRequestScholarReview();
 
   const [reviewRequestError, setReviewRequestError] = useState<string | null>(null);
+  const [isPurchasing, setIsPurchasing] = useState(false);
 
   const isRTL = language === "ar" || language === "ur";
 
@@ -78,6 +81,32 @@ export default function DreamDetailPage() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to request review";
       setReviewRequestError(message);
+    }
+  };
+
+  const handlePurchaseScholarReview = async () => {
+    setIsPurchasing(true);
+    setReviewRequestError(null);
+    try {
+      const response = await fetch("/api/stripe/create-scholar-review-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dreamId }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create checkout session");
+      }
+
+      const { url } = await response.json();
+      if (url) {
+        window.location.href = url;
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to start purchase";
+      setReviewRequestError(message);
+    } finally {
+      setIsPurchasing(false);
     }
   };
 
@@ -290,7 +319,7 @@ export default function DreamDetailPage() {
         </Card>
       )}
 
-      {/* Request Review Button */}
+      {/* Scholar Review Purchase/Request Section */}
       {!dream.review_requested &&
         dream.ai_interpretation &&
         dream.review_status !== "approved" &&
@@ -302,16 +331,30 @@ export default function DreamDetailPage() {
                   Want a Scholar Review?
                 </h3>
                 <p className="text-sm text-primary-700">
-                  Request a qualified scholar to review this interpretation
+                  {canRequest
+                    ? `You have ${creditsRemaining} credit${creditsRemaining !== 1 ? "s" : ""} available`
+                    : "Purchase a review to have a qualified scholar verify this interpretation"}
                 </p>
               </div>
-              <Button
-                variant="primary"
-                onClick={handleRequestReview}
-                isLoading={requestReview.isPending}
-              >
-                Request Review
-              </Button>
+              {creditsLoading ? (
+                <Spinner size="sm" />
+              ) : canRequest ? (
+                <Button
+                  variant="primary"
+                  onClick={handleRequestReview}
+                  isLoading={requestReview.isPending}
+                >
+                  Request Review ({creditsRemaining} credit{creditsRemaining !== 1 ? "s" : ""})
+                </Button>
+              ) : (
+                <Button
+                  variant="primary"
+                  onClick={handlePurchaseScholarReview}
+                  isLoading={isPurchasing}
+                >
+                  Purchase Scholar Review
+                </Button>
+              )}
             </div>
           </Card>
         )}
