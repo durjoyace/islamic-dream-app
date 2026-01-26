@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 ## Current Position
 
 Phase: 6 of 6 (Premium Polish & Launch)
-Plan: 3 of 5 in current phase (2 & 3 complete)
+Plan: 4 of 5 in current phase (04 complete)
 Status: In progress
-Last activity: 2026-01-26 - Completed 06-02-PLAN.md (Animations & Skeleton Loaders)
+Last activity: 2026-01-25 - Completed 06-04-PLAN.md (Dictionary & Sources UI)
 
-Progress: [███████████████████░] 92% (22 of 24 plans)
+Progress: [████████████████████░] 96% (23 of 24 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 22
-- Average duration: 6.0 min
-- Total execution time: 2.4 hours
+- Total plans completed: 23
+- Average duration: 5.9 min
+- Total execution time: 2.5 hours
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [███████████████████░] 92% (22
 | 3 | 6 | 52 min | 8.7 min |
 | 4 | 3 | 14 min | 4.7 min |
 | 5 | 5 | 34 min | 6.8 min |
-| 6 | 3 | 11 min | 3.7 min |
+| 6 | 4 | 16 min | 4.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 13 min, 3 min, 4 min, 4 min
+- Last 5 plans: 13 min, 3 min, 4 min, 4 min, 5 min
 - Trend: Steady execution
 
 *Updated after each plan completion*
@@ -99,6 +99,9 @@ Recent decisions affecting current work:
 | 2026-01-25 | RTL requires app reload via Updates.reloadAsync | I18nManager.forceRTL only takes effect on startup | 06-03 |
 | 2026-01-25 | Three theme modes: light, dark, system | Bedtime users want dark, others prefer system match | 06-03 |
 | 2026-01-26 | Moti transition requires property-specific config | MotiView transition prop requires { opacity: { type, duration } } format | 06-02 |
+| 2026-01-25 | AnimatedPressable accepts StyleProp<ViewStyle> | Support array of styles for conditional dark mode | 06-04 |
+| 2026-01-25 | Single school auto-expands interpretations | Better UX when only one school present | 06-04 |
+| 2026-01-25 | Citations collapsed by default | Show/Hide toggle for cleaner default view | 06-04 |
 
 ### Pending Todos
 
@@ -117,6 +120,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-26
-Stopped at: Completed 06-02-PLAN.md (Animations & Skeleton Loaders)
-Resume file: None - Continue with 06-04
+Last session: 2026-01-25
+Stopped at: Completed 06-04-PLAN.md (Dictionary & Sources UI)
+Resume file: None - Continue with 06-05
