@@ -1,18 +1,61 @@
+import { useState } from "react";
 import {
   View,
   Text,
   ScrollView,
   StyleSheet,
-  ActivityIndicator,
-  TouchableOpacity,
 } from "react-native";
 import { useLocalSearchParams, Stack } from "expo-router";
 import { useSymbolBySlug } from "@islamic-dream/api-client";
 import type { FidelityLevel } from "@islamic-dream/types";
+import { InterpretationSkeleton } from "../../src/components/skeletons";
+import { FadeInView, AnimatedPressable } from "../../src/components/animations";
+import { useTheme } from "../../src/providers/ThemeProvider";
+
+interface GroupedInterpretations {
+  schoolName: string;
+  schoolNameAr?: string;
+  interpretations: any[];
+}
+
+function groupBySchool(interpretations: any[]): GroupedInterpretations[] {
+  const groups: Map<string, GroupedInterpretations> = new Map();
+
+  interpretations.forEach((interp) => {
+    const schoolId = interp.school?.id || 'general';
+    const schoolName = interp.school?.name_en || 'General';
+    const schoolNameAr = interp.school?.name_ar;
+
+    if (!groups.has(schoolId)) {
+      groups.set(schoolId, {
+        schoolName,
+        schoolNameAr,
+        interpretations: [],
+      });
+    }
+    groups.get(schoolId)!.interpretations.push(interp);
+  });
+
+  return Array.from(groups.values());
+}
 
 export default function SymbolDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { data: symbol, isLoading, error } = useSymbolBySlug(slug);
+  const { resolvedTheme } = useTheme();
+  const [expandedSchools, setExpandedSchools] = useState<Set<string>>(new Set());
+
+  const toggleSchool = (schoolName: string) => {
+    setExpandedSchools((prev) => {
+      const next = new Set(prev);
+      if (next.has(schoolName)) {
+        next.delete(schoolName);
+      } else {
+        next.add(schoolName);
+      }
+      return next;
+    });
+  };
 
   const getFidelityColor = (level?: FidelityLevel) => {
     const colors = {
@@ -36,18 +79,39 @@ export default function SymbolDetailScreen() {
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#166534" />
+      <View style={[
+        styles.container,
+        resolvedTheme === 'dark' && styles.containerDark,
+      ]}>
+        <View style={styles.skeletonHeader}>
+          <InterpretationSkeleton />
+        </View>
+        <View style={{ padding: 16 }}>
+          <InterpretationSkeleton />
+          <View style={{ height: 16 }} />
+          <InterpretationSkeleton />
+        </View>
       </View>
     );
   }
 
   if (error || !symbol) {
     return (
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorIcon}>🔍</Text>
-        <Text style={styles.errorTitle}>Symbol not found</Text>
-        <Text style={styles.errorText}>
+      <View style={[
+        styles.errorContainer,
+        resolvedTheme === 'dark' && styles.containerDark,
+      ]}>
+        <Text style={styles.errorIcon}>O</Text>
+        <Text style={[
+          styles.errorTitle,
+          resolvedTheme === 'dark' && styles.textDark,
+        ]}>
+          Symbol not found
+        </Text>
+        <Text style={[
+          styles.errorText,
+          resolvedTheme === 'dark' && styles.textSecondaryDark,
+        ]}>
           We couldn't find this dream symbol in our database.
         </Text>
       </View>
@@ -55,6 +119,7 @@ export default function SymbolDetailScreen() {
   }
 
   const interpretations = symbol.interpretations || [];
+  const groupedInterpretations = groupBySchool(interpretations);
 
   return (
     <>
@@ -64,113 +129,227 @@ export default function SymbolDetailScreen() {
           headerBackTitle: "Dictionary",
         }}
       />
-      <ScrollView style={styles.container}>
+      <ScrollView style={[
+        styles.container,
+        resolvedTheme === 'dark' && styles.containerDark,
+      ]}>
         {/* Symbol Header */}
-        <View style={styles.header}>
-          <Text style={styles.emoji}>{symbol.emoji || "🔮"}</Text>
-          <Text style={styles.nameEn}>{symbol.name_en}</Text>
+        <View style={[
+          styles.header,
+          resolvedTheme === 'dark' && styles.headerDark,
+        ]}>
+          <Text style={styles.emoji}>{symbol.emoji || "O"}</Text>
+          <Text style={[
+            styles.nameEn,
+            resolvedTheme === 'dark' && styles.textDark,
+          ]}>
+            {symbol.name_en}
+          </Text>
           {symbol.name_ar && (
-            <Text style={styles.nameAr}>{symbol.name_ar}</Text>
+            <Text style={[
+              styles.nameAr,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
+              {symbol.name_ar}
+            </Text>
           )}
           {symbol.category && (
-            <View style={styles.categoryBadge}>
-              <Text style={styles.categoryText}>{symbol.category}</Text>
+            <View style={[
+              styles.categoryBadge,
+              resolvedTheme === 'dark' && styles.categoryBadgeDark,
+            ]}>
+              <Text style={[
+                styles.categoryText,
+                resolvedTheme === 'dark' && styles.textSecondaryDark,
+              ]}>
+                {symbol.category}
+              </Text>
             </View>
           )}
         </View>
 
         {/* Description */}
         {symbol.description && (
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>Overview</Text>
-            <Text style={styles.descriptionText}>{symbol.description}</Text>
+          <View style={[
+            styles.card,
+            resolvedTheme === 'dark' && styles.cardDark,
+          ]}>
+            <Text style={[
+              styles.cardTitle,
+              resolvedTheme === 'dark' && styles.textDark,
+            ]}>
+              Overview
+            </Text>
+            <Text style={[
+              styles.descriptionText,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
+              {symbol.description}
+            </Text>
           </View>
         )}
 
-        {/* Interpretations */}
+        {/* Interpretations by School */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Interpretations</Text>
-          <Text style={styles.sectionSubtitle}>
-            {interpretations.length} interpretation
-            {interpretations.length !== 1 ? "s" : ""} from classical sources
+          <Text style={[
+            styles.sectionTitle,
+            resolvedTheme === 'dark' && styles.textDark,
+          ]}>
+            Interpretations by School
+          </Text>
+          <Text style={[
+            styles.sectionSubtitle,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
+            {interpretations.length} interpretation{interpretations.length !== 1 ? 's' : ''} from{' '}
+            {groupedInterpretations.length} school{groupedInterpretations.length !== 1 ? 's' : ''}
           </Text>
         </View>
 
         {interpretations.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <Text style={styles.emptyText}>
+          <View style={[
+            styles.emptyCard,
+            resolvedTheme === 'dark' && styles.cardDark,
+          ]}>
+            <Text style={[
+              styles.emptyText,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
               No interpretations available yet for this symbol.
             </Text>
           </View>
         ) : (
-          interpretations.map((interp: any, index: number) => (
-            <View key={interp.id || index} style={styles.interpretationCard}>
-              {/* Fidelity Badge */}
-              <View style={styles.interpretationHeader}>
-                <View
-                  style={[
-                    styles.fidelityBadge,
-                    {
-                      backgroundColor:
-                        getFidelityColor(interp.fidelity_level) + "15",
-                    },
-                  ]}
+          groupedInterpretations.map((group, groupIndex) => (
+            <FadeInView key={group.schoolName} delay={groupIndex * 100}>
+              <View style={[
+                styles.schoolSection,
+                resolvedTheme === 'dark' && styles.cardDark,
+              ]}>
+                {/* School Header - Expandable */}
+                <AnimatedPressable
+                  style={styles.schoolHeader}
+                  onPress={() => toggleSchool(group.schoolName)}
                 >
-                  <View
-                    style={[
-                      styles.fidelityDot,
-                      {
-                        backgroundColor: getFidelityColor(interp.fidelity_level),
-                      },
-                    ]}
-                  />
-                  <Text
-                    style={[
-                      styles.fidelityText,
-                      { color: getFidelityColor(interp.fidelity_level) },
-                    ]}
-                  >
-                    {getFidelityLabel(interp.fidelity_level)}
-                  </Text>
-                </View>
-                {interp.school && (
-                  <View style={styles.schoolBadge}>
-                    <Text style={styles.schoolText}>
-                      {interp.school.name_en}
+                  <View style={styles.schoolInfo}>
+                    <Text style={[
+                      styles.schoolName,
+                      resolvedTheme === 'dark' && styles.textDark,
+                    ]}>
+                      {group.schoolName}
                     </Text>
+                    {group.schoolNameAr && (
+                      <Text style={[
+                        styles.schoolNameAr,
+                        resolvedTheme === 'dark' && styles.textSecondaryDark,
+                      ]}>
+                        {group.schoolNameAr}
+                      </Text>
+                    )}
+                  </View>
+                  <View style={styles.schoolMeta}>
+                    <Text style={styles.interpretationCount}>
+                      {group.interpretations.length}
+                    </Text>
+                    <Text style={[
+                      styles.expandIcon,
+                      resolvedTheme === 'dark' && styles.textSecondaryDark,
+                    ]}>
+                      {expandedSchools.has(group.schoolName) ? 'v' : '>'}
+                    </Text>
+                  </View>
+                </AnimatedPressable>
+
+                {/* Interpretations (collapsible) */}
+                {(expandedSchools.has(group.schoolName) || groupedInterpretations.length === 1) && (
+                  <View style={styles.interpretationsList}>
+                    {group.interpretations.map((interp: any, index: number) => (
+                      <View
+                        key={interp.id || index}
+                        style={[
+                          styles.interpretationCard,
+                          index > 0 && styles.interpretationCardBorder,
+                          index > 0 && resolvedTheme === 'dark' && styles.interpretationCardBorderDark,
+                        ]}
+                      >
+                        {/* Fidelity Badge */}
+                        <View
+                          style={[
+                            styles.fidelityBadge,
+                            { backgroundColor: getFidelityColor(interp.fidelity_level) + '15' },
+                          ]}
+                        >
+                          <View
+                            style={[
+                              styles.fidelityDot,
+                              { backgroundColor: getFidelityColor(interp.fidelity_level) },
+                            ]}
+                          />
+                          <Text
+                            style={[
+                              styles.fidelityText,
+                              { color: getFidelityColor(interp.fidelity_level) },
+                            ]}
+                          >
+                            {getFidelityLabel(interp.fidelity_level)}
+                          </Text>
+                        </View>
+
+                        {/* Interpretation Text */}
+                        <Text style={[
+                          styles.interpretationText,
+                          resolvedTheme === 'dark' && styles.textDark,
+                        ]}>
+                          {interp.interpretation_en}
+                        </Text>
+                        {interp.interpretation_ar && (
+                          <Text style={[
+                            styles.interpretationAr,
+                            resolvedTheme === 'dark' && styles.textSecondaryDark,
+                          ]}>
+                            {interp.interpretation_ar}
+                          </Text>
+                        )}
+
+                        {/* Source Citation */}
+                        {interp.source && (
+                          <View style={styles.citation}>
+                            <Text style={styles.citationLabel}>Source:</Text>
+                            <Text style={[
+                              styles.citationText,
+                              resolvedTheme === 'dark' && styles.textSecondaryDark,
+                            ]}>
+                              {interp.source.title_en} by {interp.source.author_en}
+                              {interp.page_reference && ` (p. ${interp.page_reference})`}
+                            </Text>
+                          </View>
+                        )}
+
+                        {/* Conditions */}
+                        {interp.conditions && (
+                          <View style={[
+                            styles.conditions,
+                            resolvedTheme === 'dark' && styles.conditionsDark,
+                          ]}>
+                            <Text style={[
+                              styles.conditionsLabel,
+                              resolvedTheme === 'dark' && styles.conditionsLabelDark,
+                            ]}>
+                              Note:
+                            </Text>
+                            <Text style={[
+                              styles.conditionsText,
+                              resolvedTheme === 'dark' && styles.conditionsTextDark,
+                            ]}>
+                              {interp.conditions}
+                            </Text>
+                          </View>
+                        )}
+                      </View>
+                    ))}
                   </View>
                 )}
               </View>
-
-              {/* Interpretation Text */}
-              <Text style={styles.interpretationText}>
-                {interp.interpretation_en}
-              </Text>
-              {interp.interpretation_ar && (
-                <Text style={styles.interpretationAr}>
-                  {interp.interpretation_ar}
-                </Text>
-              )}
-
-              {/* Citation */}
-              {interp.source && (
-                <View style={styles.citation}>
-                  <Text style={styles.citationLabel}>Source:</Text>
-                  <Text style={styles.citationText}>
-                    {interp.source.title_en} by {interp.source.author_en}
-                    {interp.page_reference && ` (p. ${interp.page_reference})`}
-                  </Text>
-                </View>
-              )}
-
-              {/* Conditions */}
-              {interp.conditions && (
-                <View style={styles.conditions}>
-                  <Text style={styles.conditionsLabel}>Note:</Text>
-                  <Text style={styles.conditionsText}>{interp.conditions}</Text>
-                </View>
-              )}
-            </View>
+            </FadeInView>
           ))
         )}
 
@@ -185,11 +364,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f3f4f6",
   },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f3f4f6",
+  containerDark: {
+    backgroundColor: "#111827",
   },
   errorContainer: {
     flex: 1,
@@ -201,6 +377,7 @@ const styles = StyleSheet.create({
   errorIcon: {
     fontSize: 64,
     marginBottom: 16,
+    color: "#9ca3af",
   },
   errorTitle: {
     fontSize: 20,
@@ -219,6 +396,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderBottomWidth: 1,
     borderBottomColor: "#e5e7eb",
+  },
+  headerDark: {
+    backgroundColor: "#1f2937",
+    borderBottomColor: "#374151",
   },
   emoji: {
     fontSize: 56,
@@ -241,6 +422,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 12,
   },
+  categoryBadgeDark: {
+    backgroundColor: "#374151",
+  },
   categoryText: {
     fontSize: 12,
     color: "#6b7280",
@@ -252,6 +436,9 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     borderRadius: 12,
     padding: 16,
+  },
+  cardDark: {
+    backgroundColor: "#1f2937",
   },
   cardTitle: {
     fontSize: 16,
@@ -291,23 +478,66 @@ const styles = StyleSheet.create({
     color: "#6b7280",
     textAlign: "center",
   },
-  interpretationCard: {
-    backgroundColor: "#fff",
+  schoolSection: {
+    backgroundColor: '#fff',
     marginHorizontal: 16,
     marginBottom: 12,
     borderRadius: 12,
-    padding: 16,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
+    overflow: 'hidden',
   },
-  interpretationHeader: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  schoolHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+  },
+  schoolInfo: {
+    flex: 1,
+  },
+  schoolName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#1f2937',
+  },
+  schoolNameAr: {
+    fontSize: 14,
+    color: '#6b7280',
+    marginTop: 2,
+  },
+  schoolMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
-    marginBottom: 12,
+  },
+  interpretationCount: {
+    backgroundColor: '#f0fdf4',
+    color: '#166534',
+    fontSize: 12,
+    fontWeight: '600',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    overflow: 'hidden',
+  },
+  expandIcon: {
+    fontSize: 16,
+    color: '#9ca3af',
+  },
+  interpretationsList: {
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+  },
+  interpretationCard: {
+    paddingTop: 0,
+  },
+  interpretationCardBorder: {
+    borderTopWidth: 1,
+    borderTopColor: '#f3f4f6',
+    marginTop: 16,
+    paddingTop: 16,
+  },
+  interpretationCardBorderDark: {
+    borderTopColor: '#374151',
   },
   fidelityBadge: {
     flexDirection: "row",
@@ -316,6 +546,8 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 12,
     gap: 6,
+    alignSelf: 'flex-start',
+    marginBottom: 12,
   },
   fidelityDot: {
     width: 6,
@@ -325,16 +557,6 @@ const styles = StyleSheet.create({
   fidelityText: {
     fontSize: 12,
     fontWeight: "500",
-  },
-  schoolBadge: {
-    backgroundColor: "#f3f4f6",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  schoolText: {
-    fontSize: 12,
-    color: "#6b7280",
   },
   interpretationText: {
     fontSize: 15,
@@ -370,17 +592,35 @@ const styles = StyleSheet.create({
     backgroundColor: "#fffbeb",
     borderRadius: 8,
   },
+  conditionsDark: {
+    backgroundColor: "#422006",
+  },
   conditionsLabel: {
     fontSize: 12,
     fontWeight: "500",
     color: "#92400e",
     marginBottom: 2,
   },
+  conditionsLabelDark: {
+    color: "#fbbf24",
+  },
   conditionsText: {
     fontSize: 13,
     color: "#a16207",
   },
+  conditionsTextDark: {
+    color: "#fcd34d",
+  },
   bottomPadding: {
     height: 24,
+  },
+  skeletonHeader: {
+    padding: 16,
+  },
+  textDark: {
+    color: '#f9fafb',
+  },
+  textSecondaryDark: {
+    color: '#9ca3af',
   },
 });
