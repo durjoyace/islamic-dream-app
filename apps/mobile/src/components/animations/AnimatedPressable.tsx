@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, PressableProps, ViewStyle } from 'react-native';
+import { Pressable, PressableProps, ViewStyle, StyleProp } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -8,10 +8,10 @@ import Animated, {
 
 const AnimatedPressableView = Animated.createAnimatedComponent(Pressable);
 
-interface AnimatedPressableProps extends PressableProps {
+interface AnimatedPressableProps extends Omit<PressableProps, 'style'> {
   scaleValue?: number;
   children: React.ReactNode;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 /**

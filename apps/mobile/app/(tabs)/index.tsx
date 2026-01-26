@@ -4,15 +4,17 @@ import {
   Text,
   TextInput,
   FlatList,
-  TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useSymbolSearch } from "@islamic-dream/api-client";
+import { AnimatedPressable } from "../../src/components/animations";
+import { SymbolCardSkeleton } from "../../src/components/skeletons";
+import { useTheme } from "../../src/providers/ThemeProvider";
 
 export default function DictionaryScreen() {
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
 
   const {
@@ -28,13 +30,26 @@ export default function DictionaryScreen() {
   const symbols = symbolsData?.pages.flatMap((page) => page.symbols) || [];
 
   const renderSymbol = ({ item }: { item: any }) => (
-    <TouchableOpacity
-      style={styles.symbolCard}
-      onPress={() => router.push(`/dictionary/${item.slug}`)}
+    <AnimatedPressable
+      style={[
+        styles.symbolCard,
+        resolvedTheme === 'dark' && styles.symbolCardDark,
+      ]}
+      onPress={() => router.push(`/symbol/${item.slug}` as any)}
     >
-      <Text style={styles.symbolName}>{item.name_en}</Text>
+      <Text style={[
+        styles.symbolName,
+        resolvedTheme === 'dark' && styles.textDark,
+      ]}>
+        {item.name_en}
+      </Text>
       {item.name_ar && (
-        <Text style={styles.symbolArabic}>{item.name_ar}</Text>
+        <Text style={[
+          styles.symbolArabic,
+          resolvedTheme === 'dark' && styles.textSecondaryDark,
+        ]}>
+          {item.name_ar}
+        </Text>
       )}
       {item.category && (
         <View style={styles.categoryBadge}>
@@ -42,35 +57,52 @@ export default function DictionaryScreen() {
         </View>
       )}
       {item.description_en && (
-        <Text style={styles.description} numberOfLines={2}>
+        <Text
+          style={[
+            styles.description,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}
+          numberOfLines={2}
+        >
           {item.description_en}
         </Text>
       )}
-    </TouchableOpacity>
+    </AnimatedPressable>
   );
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, resolvedTheme === 'dark' && styles.containerDark]}>
       {/* Search Bar */}
-      <View style={styles.searchContainer}>
+      <View style={[
+        styles.searchContainer,
+        resolvedTheme === 'dark' && styles.searchContainerDark,
+      ]}>
         <TextInput
-          style={styles.searchInput}
+          style={[
+            styles.searchInput,
+            resolvedTheme === 'dark' && styles.searchInputDark,
+          ]}
           placeholder="Search symbols..."
           value={searchQuery}
           onChangeText={setSearchQuery}
-          placeholderTextColor="#9ca3af"
+          placeholderTextColor={resolvedTheme === 'dark' ? '#6b7280' : '#9ca3af'}
         />
       </View>
 
       {/* Results */}
       {isLoading ? (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#166534" />
+        <View style={styles.listContent}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <SymbolCardSkeleton key={i} />
+          ))}
         </View>
       ) : symbols.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyIcon}>🔍</Text>
-          <Text style={styles.emptyText}>
+          <Text style={styles.emptyIcon}>O</Text>
+          <Text style={[
+            styles.emptyText,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
             {searchQuery
               ? `No symbols found for "${searchQuery}"`
               : "No symbols available"}
@@ -86,10 +118,7 @@ export default function DictionaryScreen() {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             isFetchingNextPage ? (
-              <ActivityIndicator
-                style={styles.loadingMore}
-                color="#166534"
-              />
+              <SymbolCardSkeleton />
             ) : null
           }
         />
@@ -103,11 +132,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f3f4f6",
   },
+  containerDark: {
+    backgroundColor: "#111827",
+  },
   searchContainer: {
     padding: 16,
     backgroundColor: "#fff",
     borderBottomWidth: 1,
     borderBottomColor: "#e5e7eb",
+  },
+  searchContainerDark: {
+    backgroundColor: "#1f2937",
+    borderBottomColor: "#374151",
   },
   searchInput: {
     backgroundColor: "#f3f4f6",
@@ -115,6 +151,10 @@ const styles = StyleSheet.create({
     padding: 12,
     fontSize: 16,
     color: "#1f2937",
+  },
+  searchInputDark: {
+    backgroundColor: "#374151",
+    color: "#f9fafb",
   },
   listContent: {
     padding: 16,
@@ -129,6 +169,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
+  },
+  symbolCardDark: {
+    backgroundColor: "#1f2937",
   },
   symbolName: {
     fontSize: 18,
@@ -160,11 +203,6 @@ const styles = StyleSheet.create({
     marginTop: 8,
     lineHeight: 20,
   },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
   emptyContainer: {
     flex: 1,
     justifyContent: "center",
@@ -174,13 +212,17 @@ const styles = StyleSheet.create({
   emptyIcon: {
     fontSize: 48,
     marginBottom: 16,
+    color: "#9ca3af",
   },
   emptyText: {
     fontSize: 16,
     color: "#6b7280",
     textAlign: "center",
   },
-  loadingMore: {
-    padding: 20,
+  textDark: {
+    color: "#f9fafb",
+  },
+  textSecondaryDark: {
+    color: "#9ca3af",
   },
 });
