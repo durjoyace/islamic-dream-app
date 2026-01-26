@@ -5,12 +5,14 @@ import {
   FlatList,
   TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
   TextInput,
   ScrollView,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useDreamHistory, useDreamStats, useDreamSearch } from "@islamic-dream/api-client";
+import { DreamCardSkeleton } from "../../src/components/skeletons";
+import { AnimatedPressable, FadeInView } from "../../src/components/animations";
+import { useTheme } from "../../src/providers/ThemeProvider";
 
 type DateFilter = "all" | "today" | "week" | "month";
 
@@ -23,6 +25,7 @@ const DATE_FILTERS: { key: DateFilter; label: string }[] = [
 
 export default function HistoryScreen() {
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
 
@@ -90,58 +93,97 @@ export default function HistoryScreen() {
     }
   };
 
-  const renderDream = ({ item }: { item: any }) => (
-    <TouchableOpacity
-      style={styles.dreamCard}
-      onPress={() => router.push(`/dreams/${item.id}`)}
-    >
-      <Text style={styles.dreamText} numberOfLines={2}>
-        {item.dream_text}
-      </Text>
-      <View style={styles.dreamMeta}>
-        <Text style={styles.date}>{formatDate(item.created_at)}</Text>
-        <View
+  const renderDream = ({ item, index }: { item: any; index: number }) => (
+    <FadeInView delay={index * 50}>
+      <AnimatedPressable
+        style={[
+          styles.dreamCard,
+          resolvedTheme === 'dark' && styles.dreamCardDark,
+        ]}
+        onPress={() => router.push(`/dreams/${item.id}` as any)}
+      >
+        <Text
           style={[
-            styles.statusBadge,
-            { backgroundColor: getStatusColor(item.review_status) + "20" },
+            styles.dreamText,
+            resolvedTheme === 'dark' && styles.textDark,
           ]}
+          numberOfLines={2}
         >
-          <Text
+          {item.dream_text}
+        </Text>
+        <View style={styles.dreamMeta}>
+          <Text style={[
+            styles.date,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
+            {formatDate(item.created_at)}
+          </Text>
+          <View
             style={[
-              styles.statusText,
-              { color: getStatusColor(item.review_status) },
+              styles.statusBadge,
+              { backgroundColor: getStatusColor(item.review_status) + "20" },
             ]}
           >
-            {item.review_status}
-          </Text>
+            <Text
+              style={[
+                styles.statusText,
+                { color: getStatusColor(item.review_status) },
+              ]}
+            >
+              {item.review_status}
+            </Text>
+          </View>
         </View>
-      </View>
-      {item.ai_interpretation && (
-        <Text style={styles.interpretationPreview} numberOfLines={2}>
-          {item.ai_interpretation}
-        </Text>
-      )}
-    </TouchableOpacity>
+        {item.ai_interpretation && (
+          <Text
+            style={[
+              styles.interpretationPreview,
+              resolvedTheme === 'dark' && styles.interpretationPreviewDark,
+            ]}
+            numberOfLines={2}
+          >
+            {item.ai_interpretation}
+          </Text>
+        )}
+      </AnimatedPressable>
+    </FadeInView>
   );
 
   return (
-    <View style={styles.container}>
+    <View style={[
+      styles.container,
+      resolvedTheme === 'dark' && styles.containerDark,
+    ]}>
       {/* Search Bar */}
-      <View style={styles.searchContainer}>
+      <View style={[
+        styles.searchContainer,
+        resolvedTheme === 'dark' && styles.searchContainerDark,
+      ]}>
         <TextInput
-          style={styles.searchInput}
+          style={[
+            styles.searchInput,
+            resolvedTheme === 'dark' && styles.searchInputDark,
+          ]}
           placeholder="Search your dreams..."
-          placeholderTextColor="#9ca3af"
+          placeholderTextColor={resolvedTheme === 'dark' ? '#6b7280' : '#9ca3af'}
           value={searchQuery}
           onChangeText={setSearchQuery}
           returnKeyType="search"
         />
         {searchQuery.length > 0 && (
           <TouchableOpacity
-            style={styles.clearButton}
+            style={[
+              styles.clearButton,
+              resolvedTheme === 'dark' && styles.clearButtonDark,
+            ]}
             onPress={() => setSearchQuery("")}
           >
-            <Text style={styles.clearButtonText}>X</Text>
+            <Text style={[
+              styles.clearButtonText,
+              resolvedTheme === 'dark' && styles.clearButtonTextDark,
+            ]}>
+              X
+            </Text>
           </TouchableOpacity>
         )}
       </View>
@@ -158,6 +200,7 @@ export default function HistoryScreen() {
             key={filter.key}
             style={[
               styles.filterChip,
+              resolvedTheme === 'dark' && styles.filterChipDark,
               dateFilter === filter.key && styles.filterChipActive,
             ]}
             onPress={() => setDateFilter(filter.key)}
@@ -165,6 +208,7 @@ export default function HistoryScreen() {
             <Text
               style={[
                 styles.filterChipText,
+                resolvedTheme === 'dark' && styles.filterChipTextDark,
                 dateFilter === filter.key && styles.filterChipTextActive,
               ]}
             >
@@ -177,7 +221,10 @@ export default function HistoryScreen() {
       {/* Search Status */}
       {isSearchActive && (
         <View style={styles.searchStatus}>
-          <Text style={styles.searchStatusText}>
+          <Text style={[
+            styles.searchStatusText,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
             {isSearching
               ? "Searching..."
               : `${dreams.length} result${dreams.length !== 1 ? "s" : ""} for "${searchQuery}"`}
@@ -188,37 +235,74 @@ export default function HistoryScreen() {
       {/* Stats - only show when not searching */}
       {!isSearchActive && stats && (
         <View style={styles.statsContainer}>
-          <View style={styles.statCard}>
+          <View style={[
+            styles.statCard,
+            resolvedTheme === 'dark' && styles.statCardDark,
+          ]}>
             <Text style={styles.statValue}>{stats.total}</Text>
-            <Text style={styles.statLabel}>Total</Text>
+            <Text style={[
+              styles.statLabel,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
+              Total
+            </Text>
           </View>
-          <View style={styles.statCard}>
+          <View style={[
+            styles.statCard,
+            resolvedTheme === 'dark' && styles.statCardDark,
+          ]}>
             <Text style={[styles.statValue, { color: "#eab308" }]}>
               {stats.pending}
             </Text>
-            <Text style={styles.statLabel}>Pending</Text>
+            <Text style={[
+              styles.statLabel,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
+              Pending
+            </Text>
           </View>
-          <View style={styles.statCard}>
+          <View style={[
+            styles.statCard,
+            resolvedTheme === 'dark' && styles.statCardDark,
+          ]}>
             <Text style={[styles.statValue, { color: "#16a34a" }]}>
               {stats.reviewed}
             </Text>
-            <Text style={styles.statLabel}>Reviewed</Text>
+            <Text style={[
+              styles.statLabel,
+              resolvedTheme === 'dark' && styles.textSecondaryDark,
+            ]}>
+              Reviewed
+            </Text>
           </View>
         </View>
       )}
 
       {/* Dreams List */}
       {(isLoading || isSearching) ? (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#166534" />
+        <View style={styles.listContent}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <DreamCardSkeleton key={i} />
+          ))}
         </View>
       ) : dreams.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyIcon}>{isSearchActive ? "O" : "Z"}</Text>
-          <Text style={styles.emptyTitle}>
+          <Text style={[
+            styles.emptyIcon,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
+            {isSearchActive ? "O" : "Z"}
+          </Text>
+          <Text style={[
+            styles.emptyTitle,
+            resolvedTheme === 'dark' && styles.textDark,
+          ]}>
             {isSearchActive ? "No results found" : "No dreams yet"}
           </Text>
-          <Text style={styles.emptyText}>
+          <Text style={[
+            styles.emptyText,
+            resolvedTheme === 'dark' && styles.textSecondaryDark,
+          ]}>
             {isSearchActive
               ? "Try a different search term or adjust filters"
               : "Submit your first dream to get started"}
@@ -242,7 +326,7 @@ export default function HistoryScreen() {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             isFetchingNextPage && !isSearchActive ? (
-              <ActivityIndicator style={styles.loadingMore} color="#166534" />
+              <DreamCardSkeleton />
             ) : null
           }
         />
@@ -255,6 +339,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f3f4f6",
+  },
+  containerDark: {
+    backgroundColor: "#111827",
   },
   searchContainer: {
     flexDirection: "row",
@@ -270,11 +357,17 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
   },
+  searchContainerDark: {
+    backgroundColor: "#1f2937",
+  },
   searchInput: {
     flex: 1,
     height: 48,
     fontSize: 16,
     color: "#1f2937",
+  },
+  searchInputDark: {
+    color: "#f9fafb",
   },
   clearButton: {
     width: 24,
@@ -284,10 +377,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  clearButtonDark: {
+    backgroundColor: "#374151",
+  },
   clearButtonText: {
     fontSize: 12,
     fontWeight: "bold",
     color: "#6b7280",
+  },
+  clearButtonTextDark: {
+    color: "#9ca3af",
   },
   filterScroll: {
     maxHeight: 44,
@@ -305,6 +404,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e5e7eb",
   },
+  filterChipDark: {
+    backgroundColor: "#1f2937",
+    borderColor: "#374151",
+  },
   filterChipActive: {
     backgroundColor: "#166534",
     borderColor: "#166534",
@@ -312,6 +415,9 @@ const styles = StyleSheet.create({
   filterChipText: {
     fontSize: 14,
     color: "#6b7280",
+  },
+  filterChipTextDark: {
+    color: "#9ca3af",
   },
   filterChipTextActive: {
     color: "#fff",
@@ -338,6 +444,9 @@ const styles = StyleSheet.create({
     padding: 16,
     alignItems: "center",
   },
+  statCardDark: {
+    backgroundColor: "#1f2937",
+  },
   statValue: {
     fontSize: 24,
     fontWeight: "bold",
@@ -362,6 +471,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
+  },
+  dreamCardDark: {
+    backgroundColor: "#1f2937",
   },
   dreamText: {
     fontSize: 16,
@@ -397,10 +509,9 @@ const styles = StyleSheet.create({
     borderTopColor: "#e5e7eb",
     fontStyle: "italic",
   },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+  interpretationPreviewDark: {
+    color: "#9ca3af",
+    borderTopColor: "#374151",
   },
   emptyContainer: {
     flex: 1,
@@ -411,6 +522,7 @@ const styles = StyleSheet.create({
   emptyIcon: {
     fontSize: 64,
     marginBottom: 16,
+    color: "#9ca3af",
   },
   emptyTitle: {
     fontSize: 20,
@@ -422,6 +534,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#6b7280",
     marginBottom: 24,
+    textAlign: "center",
   },
   emptyButton: {
     backgroundColor: "#166534",
@@ -433,7 +546,10 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "600",
   },
-  loadingMore: {
-    padding: 20,
+  textDark: {
+    color: "#f9fafb",
+  },
+  textSecondaryDark: {
+    color: "#9ca3af",
   },
 });
