@@ -12,7 +12,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#166534"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.islamicdream.app",
@@ -21,7 +23,8 @@
         "CFBundleAllowMixedLocalizations": true,
         "NSCameraUsageDescription": "This app does not use the camera.",
         "NSPhotoLibraryUsageDescription": "Allow access to save and share dream interpretation images.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "ExpoLocalization_supportsRTL": true
       },
       "associatedDomains": [
         "applinks:islamicdream.app"
@@ -71,14 +74,14 @@
     },
     "extra": {
       "supportsRTL": true,
+      "router": {
+        "origin": false
+      },
       "eas": {
-        "projectId": "YOUR_EAS_PROJECT_ID"
+        "projectId": "8065f99d-8a82-4f73-be8a-120b65a2d540"
       }
     },
-    "owner": "YOUR_EXPO_USERNAME",
-    "updates": {
-      "url": "https://u.expo.dev/YOUR_EAS_PROJECT_ID"
-    },
+    "owner": "durjoyace",
     "runtimeVersion": {
       "policy": "appVersion"
     }
