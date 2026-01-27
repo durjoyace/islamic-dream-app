@@ -34,7 +34,7 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 - [ ] **DREAM-03**: User can select school of thought for interpretation
 - [ ] **DREAM-04**: User receives AI interpretation with citations
 - [ ] **DREAM-05**: Interpretation shows fidelity score (verified/scholarly/interpreted/speculative)
-- [ ] **DREAM-06**: User can view sources cited in interpretation
+- [x] **DREAM-06**: User can view sources cited in interpretation
 
 ### Premium Features
 
@@ -63,7 +63,7 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 
 - [ ] **DICT-01**: User can browse dream symbols by category
 - [ ] **DICT-02**: User can search for symbols
-- [ ] **DICT-03**: Symbol detail shows interpretations from multiple schools
+- [x] **DICT-03**: Symbol detail shows interpretations from multiple schools
 - [ ] **DICT-04**: Symbol detail shows Arabic/Urdu translations
 
 ### Professional Pages
@@ -75,12 +75,12 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 
 ### UI/UX Polish
 
-- [ ] **UI-01**: Visual design matches Calm/Headspace quality bar
-- [ ] **UI-02**: Smooth animations throughout (Lottie/Reanimated)
-- [ ] **UI-03**: Dark mode available
-- [ ] **UI-04**: Loading states use skeleton loaders
-- [ ] **UI-05**: Error states show user-friendly messages with retry options
-- [ ] **UI-06**: RTL support for Arabic/Urdu fully working
+- [x] **UI-01**: Visual design matches Calm/Headspace quality bar
+- [x] **UI-02**: Smooth animations throughout (Lottie/Reanimated)
+- [x] **UI-03**: Dark mode available
+- [x] **UI-04**: Loading states use skeleton loaders
+- [x] **UI-05**: Error states show user-friendly messages with retry options
+- [x] **UI-06**: RTL support for Arabic/Urdu fully working
 
 ### Technical Foundation
 
@@ -89,7 +89,7 @@ Requirements for initial premium launch. Each maps to roadmap phases.
 - [ ] **TECH-03**: Test coverage for dream submission flow
 - [ ] **TECH-04**: Error logging and monitoring in place
 - [ ] **TECH-05**: TypeScript strict mode, no `any` types in new code
-- [ ] **TECH-06**: Mobile app builds via EAS Build (not Expo Go)
+- [x] **TECH-06**: Mobile app builds via EAS Build (not Expo Go)
 
 ### Bug Fixes (Existing Issues)
 
@@ -159,7 +159,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DREAM-03 | - | Existing |
 | DREAM-04 | - | Existing |
 | DREAM-05 | - | Existing |
-| DREAM-06 | Phase 6 | Pending |
+| DREAM-06 | Phase 6 | Complete |
 | PREM-01 | Phase 4 | Complete |
 | PREM-02 | Phase 4 | Complete |
 | PREM-03 | Phase 4 | Complete |
@@ -176,24 +176,24 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GROW-05 | Phase 5 | Complete |
 | DICT-01 | - | Existing |
 | DICT-02 | - | Existing |
-| DICT-03 | Phase 6 | Pending |
+| DICT-03 | Phase 6 | Complete |
 | DICT-04 | - | Existing |
 | LEGAL-01 | Phase 1 | Pending |
 | LEGAL-02 | Phase 1 | Pending |
 | LEGAL-03 | Phase 1 | Pending |
 | LEGAL-04 | Phase 1 | Pending |
-| UI-01 | Phase 6 | Pending |
-| UI-02 | Phase 6 | Pending |
-| UI-03 | Phase 6 | Pending |
-| UI-04 | Phase 6 | Pending |
-| UI-05 | Phase 1 | Pending |
-| UI-06 | Phase 6 | Pending |
+| UI-01 | Phase 6 | Complete |
+| UI-02 | Phase 6 | Complete |
+| UI-03 | Phase 6 | Complete |
+| UI-04 | Phase 6 | Complete |
+| UI-05 | Phase 1 | Complete |
+| UI-06 | Phase 6 | Complete |
 | TECH-01 | Phase 2 | Complete |
 | TECH-02 | Phase 2 | Complete |
 | TECH-03 | Phase 3 | Complete |
 | TECH-04 | Phase 1 | Pending |
 | TECH-05 | Phase 1 | Pending |
-| TECH-06 | Phase 6 | Pending |
+| TECH-06 | Phase 6 | Complete |
 | FIX-01 | Phase 1 | Pending |
 | FIX-02 | Phase 1 | Pending |
 | FIX-03 | Phase 1 | Pending |
